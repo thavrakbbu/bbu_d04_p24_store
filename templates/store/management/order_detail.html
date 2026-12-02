@@ -1,0 +1,86 @@
+{% extends "store/management/base.html" %}
+
+{% block title %}Order #{{ order.id }}{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <a href="{% url 'store:admin_order_list' %}" class="mb-3 inline-flex items-center gap-1 text-sm font-semibold text-admin-primary hover:underline">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
+        Back to orders
+    </a>
+    <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+            <p class="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-admin-primary">Order management</p>
+            <h1 class="font-display text-3xl font-bold tracking-tight">Order #{{ order.id }}</h1>
+            <p class="mt-2 text-sm text-admin-muted">Placed {{ order.created_at|date:"M j, Y · H:i" }}</p>
+        </div>
+        <span class="rounded-full bg-subtle px-3 py-1.5 text-sm font-bold">{{ order.get_status_display }}</span>
+    </div>
+</div>
+
+<div class="grid gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(300px,0.8fr)]">
+    <div class="space-y-6">
+        <section class="rounded-xl border border-admin-line bg-card p-5 shadow-sm">
+            <h2 class="font-display text-lg font-bold">Items ordered</h2>
+            <div class="mt-4 divide-y divide-stone-200">
+                {% for item in order.items.all %}
+                <div class="flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0">
+                    <div class="min-w-0">
+                        <p class="truncate font-semibold">{{ item.product.name }}</p>
+                        <p class="mt-1 text-sm text-admin-muted">{{ item.quantity }} × ${{ item.price|floatformat:2 }}</p>
+                    </div>
+                    <p class="shrink-0 font-bold">${{ item.subtotal|floatformat:2 }}</p>
+                </div>
+                {% empty %}
+                <p class="py-4 text-sm text-admin-muted">This order has no recorded items.</p>
+                {% endfor %}
+            </div>
+            <div class="mt-5 flex items-center justify-between border-t border-admin-line pt-4">
+                <span class="font-semibold">Order total</span>
+                <span class="font-display text-xl font-bold text-admin-primary">${{ order.total_cost|floatformat:2 }}</span>
+            </div>
+            <p class="mt-2 text-xs text-admin-muted">Line prices are the snapshots recorded when the order was placed.</p>
+        </section>
+
+        <section class="rounded-xl border border-admin-line bg-card p-5 shadow-sm">
+            <h2 class="font-display text-lg font-bold">Customer & delivery</h2>
+            <dl class="mt-4 grid gap-4 sm:grid-cols-2">
+                <div><dt class="text-xs font-bold uppercase tracking-wide text-admin-faint">Name</dt><dd class="mt-1 text-sm font-semibold">{{ order.full_name }}</dd></div>
+                <div><dt class="text-xs font-bold uppercase tracking-wide text-admin-faint">Email</dt><dd class="mt-1 break-all text-sm">{{ order.email }}</dd></div>
+                <div><dt class="text-xs font-bold uppercase tracking-wide text-admin-faint">Phone</dt><dd class="mt-1 text-sm">{{ order.phone }}</dd></div>
+                <div class="sm:col-span-2"><dt class="text-xs font-bold uppercase tracking-wide text-admin-faint">Address</dt><dd class="mt-1 whitespace-pre-line text-sm">{{ order.address }}</dd></div>
+            </dl>
+        </section>
+    </div>
+
+    <aside class="space-y-6">
+        <section class="rounded-xl border border-admin-line bg-card p-5 shadow-sm">
+            <h2 class="font-display text-lg font-bold">Fulfillment</h2>
+            <p class="mt-1 text-sm text-admin-muted">Update the order’s current status.</p>
+            {% if perms.store.change_order %}
+            <form method="post" action="{% url 'store:admin_order_status_update' order.id %}" class="mt-4">
+                {% csrf_token %}
+                <label for="{{ status_form.status.id_for_label }}" class="mb-1.5 block text-sm font-semibold">Order status</label>
+                {{ status_form.status }}
+                {% for error in status_form.status.errors %}<p class="mt-2 text-sm font-semibold text-red-700">{{ error }}</p>{% endfor %}
+                {% if status_form.non_field_errors %}<div class="mt-2 text-sm text-red-700">{{ status_form.non_field_errors }}</div>{% endif %}
+                <button type="submit" class="mt-4 w-full rounded-lg bg-admin-primary px-4 py-2.5 text-sm font-bold text-white hover:bg-admin-primary-container">Save status</button>
+            </form>
+            <p class="mt-4 rounded-lg bg-subtle p-3 text-xs leading-5 text-admin-muted">
+                Cancelling a pending or paid order returns its recorded quantities to stock. Cancelled orders cannot be reopened, and shipped or delivered orders cannot be cancelled here.
+            </p>
+            {% else %}
+            <p class="mt-4 rounded-lg bg-subtle p-3 text-sm text-admin-muted">You have view-only access to this order.</p>
+            {% endif %}
+        </section>
+
+        <section class="rounded-xl border border-admin-line bg-card p-5 shadow-sm">
+            <h2 class="font-display text-lg font-bold">Payment</h2>
+            <p class="mt-3 text-sm font-semibold">{{ order.get_payment_method_display }}</p>
+            <p class="mt-1 text-xs text-admin-muted">
+                {% if order.payment_method == "COD" %}Payment is due on delivery.{% else %}Online card processing is not configured for this store.{% endif %}
+            </p>
+        </section>
+    </aside>
+</div>
+{% endblock %}

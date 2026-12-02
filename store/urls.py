@@ -1,0 +1,48 @@
+from django.urls import path
+from django.contrib.auth.views import LoginView, LogoutView
+from . import views
+
+app_name = "store"
+
+urlpatterns = [
+    path("", views.product_list, name="product_list"),
+    path("category/<slug:category_slug>/", views.product_list, name="product_list_by_category"),
+    path("product/<slug:slug>/", views.product_detail, name="product_detail"),
+    path("cart/", views.cart_detail, name="cart_detail"),
+    path("cart/add/<int:product_id>/", views.cart_add, name="cart_add"),
+    path("cart/remove/<int:product_id>/", views.cart_remove, name="cart_remove"),
+    path("cart/clear/", views.cart_clear, name="cart_clear"),
+    path(
+        "accounts/login/",
+        LoginView.as_view(template_name="registration/login.html"),
+        name="login",
+    ),
+    path("accounts/logout/", LogoutView.as_view(), name="logout"),
+    path("accounts/register/", views.register, name="register"),
+    path("checkout/", views.checkout, name="checkout"),
+    path("order/success/<int:order_id>/", views.order_success, name="order_success"),
+    path("manage/", views.admin_dashboard, name="admin_dashboard"),
+    path("manage/products/", views.admin_product_list, name="admin_product_list"),
+    path("manage/products/add/", views.admin_product_create, name="admin_product_create"),
+    path(
+        "manage/products/<int:product_id>/edit/",
+        views.admin_product_edit,
+        name="admin_product_edit",
+    ),
+    path(
+        "manage/products/<int:product_id>/visibility/",
+        views.admin_product_toggle_active,
+        name="admin_product_toggle_active",
+    ),
+    path("manage/orders/", views.admin_order_list, name="admin_order_list"),
+    path(
+        "manage/orders/<int:order_id>/",
+        views.admin_order_detail,
+        name="admin_order_detail",
+    ),
+    path(
+        "manage/orders/<int:order_id>/status/",
+        views.admin_order_status_update,
+        name="admin_order_status_update",
+    ),
+]

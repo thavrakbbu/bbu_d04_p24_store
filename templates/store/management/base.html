@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#012d1d">
+    <title>{% block title %}Store management{% endblock %} · Heritage Mercantile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Manrope:wght@600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --canvas: #FBFBF9;
+            --card: #FFFFFF;
+            --subtle: #F4F2EC;
+            --primary: #012D1D;
+            --primary-container: #1B4332;
+            --ink: #1A1D1A;
+            --muted: #5F655E;
+            --faint: #8E948C;
+            --line: #E2DFD8;
+        }
+        body { font-family: "Hanken Grotesk", sans-serif; background: var(--canvas); color: var(--ink); }
+        .font-display { font-family: Manrope, sans-serif; }
+        .bg-canvas { background-color: var(--canvas); }
+        .bg-card { background-color: var(--card); }
+        .bg-subtle { background-color: var(--subtle); }
+        .bg-admin-primary { background-color: var(--primary); }
+        .bg-admin-primary-container { background-color: var(--primary-container); }
+        .text-admin-primary { color: var(--primary); }
+        .text-admin-muted { color: var(--muted); }
+        .text-admin-faint { color: var(--faint); }
+        .border-admin-line { border-color: var(--line); }
+        .hover\:bg-admin-hover:hover { background-color: var(--subtle); }
+    </style>
+</head>
+<body class="min-h-screen bg-canvas text-slate-900 antialiased">
+    <header class="bg-admin-primary text-white shadow-sm">
+        <div class="mx-auto flex min-h-16 max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+            <a href="{% url 'store:admin_dashboard' %}" class="flex items-center gap-2 font-display text-lg font-bold tracking-tight">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">storefront</span>
+                <span>Heritage Mercantile</span>
+                <span class="hidden text-xs font-medium uppercase tracking-widest text-emerald-200 sm:inline">Staff hub</span>
+            </a>
+            <div class="flex items-center gap-3 text-sm">
+                <span class="hidden text-emerald-100 sm:inline">{{ request.user.get_full_name|default:request.user.username }}</span>
+                <a href="{% url 'store:product_list' %}" class="rounded-lg bg-admin-primary-container px-3 py-2 font-semibold transition hover:bg-emerald-900">
+                    View storefront
+                </a>
+                <a href="{% url 'admin:index' %}" class="rounded-lg px-3 py-2 font-semibold text-emerald-100 transition hover:bg-admin-primary-container">
+                    Django admin
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="mx-auto grid min-h-[calc(100vh-4rem)] max-w-[1440px] grid-cols-1 md:grid-cols-[220px_minmax(0,1fr)]">
+        <aside class="border-b border-admin-line bg-subtle p-3 md:border-b-0 md:border-r md:p-5">
+            <p class="px-3 pb-2 pt-1 text-[11px] font-bold uppercase tracking-[0.14em] text-admin-faint">Store operations</p>
+            <nav class="space-y-1" aria-label="Management navigation">
+                <a href="{% url 'store:admin_dashboard' %}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition {% if active_section == 'dashboard' %}bg-white text-admin-primary shadow-sm{% else %}text-slate-700 hover:bg-white{% endif %}">
+                    <span class="material-symbols-outlined text-lg" aria-hidden="true">space_dashboard</span>
+                    Overview
+                </a>
+                {% if perms.store.view_order %}
+                <a href="{% url 'store:admin_order_list' %}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition {% if active_section == 'orders' %}bg-white text-admin-primary shadow-sm{% else %}text-slate-700 hover:bg-white{% endif %}">
+                    <span class="material-symbols-outlined text-lg" aria-hidden="true">receipt_long</span>
+                    Orders
+                </a>
+                {% endif %}
+                {% if perms.store.view_product %}
+                <a href="{% url 'store:admin_product_list' %}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition {% if active_section == 'products' %}bg-white text-admin-primary shadow-sm{% else %}text-slate-700 hover:bg-white{% endif %}">
+                    <span class="material-symbols-outlined text-lg" aria-hidden="true">inventory_2</span>
+                    Products
+                </a>
+                {% endif %}
+            </nav>
+            <div class="mt-8 rounded-xl border border-admin-line bg-white p-3 text-xs leading-5 text-admin-muted">
+                Changes made here are saved to the live catalog and order records.
+            </div>
+        </aside>
+
+        <div class="min-w-0">
+            {% if messages %}
+            <div class="mx-4 mt-4 space-y-2 sm:mx-6 lg:mx-8" aria-live="polite">
+                {% for message in messages %}
+                <div class="rounded-lg border px-4 py-3 text-sm {% if message.tags == 'error' %}border-red-200 bg-red-50 text-red-800{% else %}border-emerald-200 bg-emerald-50 text-emerald-900{% endif %}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <main class="p-4 sm:p-6 lg:p-8">
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+</body>
+</html>

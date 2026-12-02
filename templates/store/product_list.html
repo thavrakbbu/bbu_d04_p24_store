@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% block title %}{% if category %}{{ category.name }}{% elif query %}Search: {{ query }}{% else %}Shop{% endif %} — Heritage Mercantile{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <section class="grid items-center gap-8 rounded-2xl bg-surface-subtle px-6 py-10 sm:px-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:py-12">
+        <div class="max-w-3xl space-y-4">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary-container">Heritage Mercantile · Considered goods</p>
+            <h1 class="font-display text-3xl font-bold leading-tight tracking-tight text-text-primary sm:text-4xl">
+                Timeless goods, built for the long haul.
+            </h1>
+            <p class="max-w-2xl text-base leading-7 text-text-muted">
+                Explore durable apparel, useful everyday gear, and well-made goods selected for lasting utility.
+            </p>
+            <a href="#catalog" class="inline-flex items-center gap-2 rounded-lg bg-primary-container px-4 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary">
+                Browse the catalog
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_downward</span>
+            </a>
+        </div>
+        <div class="hidden rounded-xl border border-border-hairline bg-surface-card p-5 shadow-sm lg:block">
+            <span class="material-symbols-outlined text-3xl text-primary-container" aria-hidden="true">inventory_2</span>
+            <p class="mt-3 font-display text-lg font-bold text-text-primary">A thoughtful collection</p>
+            <p class="mt-1 max-w-xs text-sm leading-6 text-text-muted">
+                Browse current products and check live availability on every item.
+            </p>
+        </div>
+    </section>
+
+    <section id="catalog" class="grid items-start gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
+        <aside id="categories" class="space-y-4">
+            <section class="rounded-xl border border-border-hairline bg-surface-card p-4 shadow-sm">
+                <div class="mb-3 flex items-center justify-between">
+                    <h2 class="font-display text-base font-bold text-text-primary">Departments</h2>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-text-faint">Catalog</span>
+                </div>
+                <nav aria-label="Product categories" class="space-y-1">
+                    <a href="{% url 'store:product_list' %}{% if query %}?q={{ query|urlencode }}{% endif %}"
+                       class="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors {% if not category %}bg-surface-subtle text-primary-container{% else %}text-on-surface-variant hover:bg-surface-subtle{% endif %}">
+                        <span class="material-symbols-outlined text-lg" aria-hidden="true">dashboard</span>
+                        All products
+                    </a>
+                    {% for c in categories %}
+                    <a href="{{ c.get_absolute_url }}{% if query %}?q={{ query|urlencode }}{% endif %}"
+                       class="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors {% if category and category.slug == c.slug %}bg-surface-subtle font-semibold text-primary-container{% else %}text-on-surface-variant hover:bg-surface-subtle{% endif %}">
+                        <span class="material-symbols-outlined text-lg" aria-hidden="true">category</span>
+                        {{ c.name }}
+                    </a>
+                    {% endfor %}
+                </nav>
+            </section>
+
+            <form method="get" action="{% if category %}{{ category.get_absolute_url }}{% else %}{% url 'store:product_list' %}{% endif %}" class="space-y-5 rounded-xl border border-border-hairline bg-surface-card p-4 shadow-sm">
+                {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+                <div class="flex items-center justify-between">
+                    <h2 class="font-display text-base font-bold text-text-primary">Refine results</h2>
+                    {% if category %}
+                    <a href="{{ category.get_absolute_url }}{% if query %}?q={{ query|urlencode }}{% endif %}" class="text-xs font-semibold text-primary-container hover:underline">Reset</a>
+                    {% elif query %}
+                    <a href="{% url 'store:product_list' %}?q={{ query|urlencode }}" class="text-xs font-semibold text-primary-container hover:underline">Reset</a>
+                    {% else %}
+                    <a href="{% url 'store:product_list' %}" class="text-xs font-semibold text-primary-container hover:underline">Reset</a>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <label for="{{ filter_form.availability.id_for_label }}" class="block text-sm font-semibold text-text-primary">Availability</label>
+                    {{ filter_form.availability }}
+                    {% if filter_form.availability.errors %}
+                    <p class="mt-1 text-xs text-red-700" role="alert">{{ filter_form.availability.errors|striptags }}</p>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="price-ceiling" class="text-sm font-semibold text-text-primary">Price ceiling</label>
+                        <output id="price-ceiling-value" for="price-ceiling" class="text-sm font-bold text-primary-container">${{ selected_price_max|floatformat:2 }}</output>
+                    </div>
+                    <input id="price-ceiling" type="range" name="price_max" min="0" max="{{ max_price|floatformat:-2 }}" step="0.01" value="{{ selected_price_max|floatformat:-2 }}"
+                           class="mt-3 h-2 w-full cursor-pointer accent-emerald-900" aria-describedby="price-range-label">
+                    <div id="price-range-label" class="mt-1 flex justify-between text-xs text-text-muted">
+                        <span>$0</span>
+                        <span>Up to ${{ max_price|floatformat:2 }}</span>
+                    </div>
+                    {% if filter_form.price_max.errors %}
+                    <p class="mt-1 text-xs text-red-700" role="alert">{{ filter_form.price_max.errors|striptags }}</p>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <label for="{{ filter_form.sort.id_for_label }}" class="block text-sm font-semibold text-text-primary">Sort by</label>
+                    {{ filter_form.sort }}
+                    {% if filter_form.sort.errors %}
+                    <p class="mt-1 text-xs text-red-700" role="alert">{{ filter_form.sort.errors|striptags }}</p>
+                    {% endif %}
+                </div>
+
+                {% if filter_form.errors %}
+                <p class="text-xs text-red-700" role="alert">Some filter values were invalid. Review the fields above and try again.</p>
+                {% endif %}
+
+                <button type="submit" class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-primary-container px-4 text-sm font-semibold text-on-primary transition-colors hover:bg-primary">
+                    <span class="material-symbols-outlined text-lg" aria-hidden="true">tune</span>
+                    Apply filters
+                </button>
+            </form>
+
+            <div class="rounded-xl bg-surface-subtle p-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-text-muted">Inventory policy</p>
+                <p class="mt-2 text-sm leading-6 text-text-muted">Availability is checked again when an order is placed.</p>
+            </div>
+        </aside>
+
+        <div class="min-w-0 space-y-4">
+            <div class="flex flex-col gap-2 rounded-xl border border-border-hairline bg-surface-card p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:px-5">
+                <div>
+                    <h2 class="font-display text-xl font-bold text-text-primary">
+                        {% if category %}
+                            {{ category.name }}
+                        {% elif query %}
+                            Search results for “{{ query }}”
+                        {% else %}
+                            Featured provisions
+                        {% endif %}
+                    </h2>
+                    {% with product_count=products.count %}
+                    <p class="mt-1 text-sm text-text-muted">
+                        {{ product_count }} item{{ product_count|pluralize }}
+                    </p>
+                    {% endwith %}
+                </div>
+                {% if query %}
+                <a href="{% url 'store:product_list' %}" class="inline-flex items-center gap-1 self-start text-sm font-semibold text-primary-container hover:underline sm:self-center">
+                    Clear search
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">close</span>
+                </a>
+                {% endif %}
+            </div>
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                {% for product in products %}
+                <article class="group flex flex-col overflow-hidden rounded-xl border border-border-hairline bg-surface-card shadow-sm transition-shadow hover:shadow-md">
+                    <a href="{{ product.get_absolute_url }}" class="relative block aspect-[4/5] overflow-hidden bg-surface-subtle" aria-label="View {{ product.name }}">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        {% else %}
+                        <div class="flex h-full w-full flex-col items-center justify-center gap-2 text-text-faint">
+                            <span class="material-symbols-outlined text-4xl" aria-hidden="true">image</span>
+                            <span class="text-sm">Image coming soon</span>
+                        </div>
+                        {% endif %}
+                        <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold {% if product.is_in_stock %}bg-badge-paid-bg text-badge-paid-text{% else %}bg-surface-container text-stock-out{% endif %}">
+                            <span class="h-1.5 w-1.5 rounded-full {% if product.is_in_stock %}bg-stock-in{% else %}bg-stock-out{% endif %}"></span>
+                            {% if product.is_in_stock %}In stock · {{ product.stock }}{% else %}Sold out{% endif %}
+                        </span>
+                        <span class="absolute right-3 top-3 rounded-md bg-surface-card/90 px-2 py-1 text-xs font-semibold text-text-muted backdrop-blur-sm">
+                            {{ product.category.name }}
+                        </span>
+                    </a>
+
+                    <div class="flex flex-1 flex-col gap-4 p-4">
+                        <div class="flex-1">
+                            <div class="flex items-start justify-between gap-3">
+                                <h3 class="font-display text-base font-bold leading-6 text-text-primary transition-colors group-hover:text-primary-container">
+                                    <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+                                </h3>
+                                <span class="shrink-0 font-display text-base font-bold text-primary-container">${{ product.price }}</span>
+                            </div>
+                            <p class="mt-2 text-sm leading-6 text-text-muted">{{ product.description|default:"A considered addition to the collection."|truncatewords:22 }}</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <a href="{{ product.get_absolute_url }}" class="inline-flex min-h-10 items-center justify-center rounded-lg bg-surface-subtle px-3 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-container">
+                                View item
+                            </a>
+                            {% if product.is_in_stock %}
+                            <form action="{% url 'store:cart_add' product.id %}" method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="quantity" value="1">
+                                <button type="submit" class="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-primary-container px-3 text-sm font-semibold text-on-primary transition-colors hover:bg-primary">
+                                    <span class="material-symbols-outlined text-lg" aria-hidden="true">add_shopping_cart</span>
+                                    Add to cart
+                                </button>
+                            </form>
+                            {% else %}
+                            <button type="button" disabled class="inline-flex min-h-10 cursor-not-allowed items-center justify-center gap-1.5 rounded-lg bg-surface-container px-3 text-sm font-semibold text-stock-out">
+                                <span class="material-symbols-outlined text-lg" aria-hidden="true">block</span>
+                                Sold out
+                            </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </article>
+                {% empty %}
+                <div class="col-span-full rounded-xl border border-border-hairline bg-surface-card px-6 py-14 text-center shadow-sm">
+                    <span class="material-symbols-outlined text-5xl text-text-faint" aria-hidden="true">inventory_2</span>
+                    <h3 class="mt-3 font-display text-lg font-bold text-text-primary">No products found</h3>
+                    <p class="mt-1 text-sm text-text-muted">Try another search or browse the full catalog.</p>
+                    <a href="{% url 'store:product_list' %}" class="mt-5 inline-flex rounded-lg bg-primary-container px-4 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary">
+                        Browse all products
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</div>
+<script>
+    const priceCeiling = document.getElementById("price-ceiling");
+    const priceCeilingValue = document.getElementById("price-ceiling-value");
+    if (priceCeiling && priceCeilingValue) {
+        priceCeiling.addEventListener("input", () => {
+            priceCeilingValue.textContent = `$${Number(priceCeiling.value).toFixed(2)}`;
+        });
+    }
+</script>
+{% endblock %}

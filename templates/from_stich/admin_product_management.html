@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&amp;family=Manrope:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-dim": "#dadad7", "tertiary": "#401b1b", "surface-subtle": "#F4F2EC", "on-secondary-fixed": "#092012", "secondary-fixed": "#cee9d3", "primary-fixed-dim": "#a5d0b9", "outline-variant": "#c1c8c2", "primary-fixed": "#c1ecd4", "surface-container": "#eeeeeb", "secondary-container": "#cce6d0", "stock-in": "#2D6A4F", "text-faint": "#8E948C", "badge-cancelled-text": "#912B1B", "surface-container-low": "#f3f4f1", "on-tertiary-fixed-variant": "#673a39", "surface-container-high": "#e8e8e5", "badge-shipped-text": "#134B80", "on-background": "#1a1c1a", "badge-paid-text": "#1E4620", "tertiary-fixed-dim": "#f5b7b4", "secondary-fixed-dim": "#b3cdb7", "badge-pending-text": "#8F5C0A", "on-primary-fixed-variant": "#274e3d", "stock-out": "#858B82", "on-surface-variant": "#414844", "badge-shipped-bg": "#EBF3FB", "primary-container": "#1b4332", "surface-container-highest": "#e2e3e0", "inverse-surface": "#2f312f", "surface-variant": "#e2e3e0", "text-muted": "#5F655E", "outline": "#717973", "on-tertiary-fixed": "#331111", "error-container": "#ffdad6", "tertiary-fixed": "#ffdad8", "on-tertiary-container": "#d29895", "on-primary-fixed": "#002114", "on-error": "#ffffff", "badge-pending-bg": "#FEF7E6", "surface": "#f9faf6", "stock-low": "#B07D1E", "surface-container-lowest": "#ffffff", "on-tertiary": "#ffffff", "on-secondary-fixed-variant": "#354c3b", "on-error-container": "#93000a", "inverse-primary": "#a5d0b9", "surface-card": "#FFFFFF", "badge-paid-bg": "#E8F5E9", "inverse-on-surface": "#f0f1ee", "border-hairline": "#E2DFD8", "error": "#ba1a1a", "on-secondary": "#ffffff", "on-primary": "#ffffff", "border-strong": "#C5C1B6", "tertiary-container": "#5a302f", "surface-bright": "#f9faf6", "secondary": "#4c6452", "primary": "#012d1d", "badge-cancelled-bg": "#FDF0ED", "text-primary": "#1A1D1A", "badge-delivered-text": "#0F5146", "on-secondary-container": "#506856", "badge-delivered-bg": "#E8F8F5", "on-surface": "#1a1c1a", "surface-canvas": "#FBFBF9", "on-primary-container": "#86af99", "surface-tint": "#3f6653", "background": "#f9faf6" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin-mobile": "1.25rem", "gutter-mobile": "1rem", "space-2xl": "4rem", "space-md": "1rem", "space-sm": "0.5rem", "space-xl": "2.5rem", "margin": "2.5rem", "gutter": "1.5rem", "space-xs": "0.25rem", "space-lg": "1.5rem" }, "fontFamily": { "price-catalog": ["Manrope"], "label-badge": ["Hanken Grotesk"], "label-sm": ["Hanken Grotesk"], "body-sm": ["Hanken Grotesk"], "body-md": ["Hanken Grotesk"], "title-md": ["Manrope"], "display-lg": ["Manrope"], "body-lg": ["Hanken Grotesk"], "headline-lg": ["Manrope"], "headline-lg-mobile": ["Manrope"], "price-hero": ["Manrope"], "headline-sm": ["Manrope"], "label-md": ["Hanken Grotesk"], "headline-md": ["Manrope"] }, "fontSize": { "price-catalog": ["18px", { "lineHeight": "24px", "fontWeight": "700" }], "label-badge": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }], "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }], "display-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "price-hero": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }] } } } };</script></head><body class="bg-surface-canvas font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-primary text-on-primary shadow-[0_1px_8px_rgba(0,0,0,0.06)]"><div class="h-14 w-full px-margin flex items-center justify-between"><div class="flex items-center gap-space-lg"><div class="flex items-baseline gap-space-xs"><span class="font-headline-sm text-headline-sm text-on-primary tracking-tight font-bold">Django Administration</span><span class="font-label-sm text-label-sm text-primary-fixed-dim uppercase tracking-wider">/ Staff Hub</span></div><div class="h-4 w-px bg-primary-container hidden md:block"></div><a class="hidden md:flex items-center gap-space-xs font-label-sm text-label-sm text-primary-fixed hover:text-on-primary transition-colors" href="#"><span class="material-symbols-outlined text-[16px]">open_in_new</span>View Live Storefront</a></div><div class="flex items-center gap-space-md"><div class="hidden sm:flex items-center gap-space-sm bg-primary-container px-space-sm py-space-xs rounded-lg"><span class="material-symbols-outlined text-[16px] text-primary-fixed">shield_person</span><span class="font-label-sm text-label-sm text-primary-fixed">admin_staff</span><span class="font-label-badge text-label-badge bg-secondary text-on-secondary px-1.5 py-0.5 rounded-full">Superuser</span></div><a class="font-label-sm text-label-sm text-primary-fixed hover:text-on-primary transition-colors flex items-center gap-1" data-path="login" href="#"><span class="material-symbols-outlined text-[16px]">logout</span>Log out</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><aside class="fixed left-0 top-14 bottom-0 w-64 bg-surface-subtle z-40 flex flex-col justify-between overflow-y-auto"><div class="pt-space-md"><div class="px-space-md pb-space-xs font-label-badge text-label-badge uppercase text-text-faint tracking-wider">Administrative Modules</div><nav class="flex flex-col gap-1 px-space-sm py-space-xs" data-active-classes="bg-secondary-container text-on-secondary-fixed font-title-md text-title-md rounded-lg"><a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">space_dashboard</span><span>Backoffice Overview</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="orders" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>Orders &amp; Shipments</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="catalog-products" href="#"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span>Catalog / Products</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="stock-audits" href="#"><span class="material-symbols-outlined text-[20px]">fact_check</span><span>Stock Audits</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="customers" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span>Customers &amp; Accounts</span></a></nav><div class="mt-space-md px-space-md pb-space-xs font-label-badge text-label-badge uppercase text-text-faint tracking-wider">System Configuration</div><nav class="flex flex-col gap-1 px-space-sm py-space-xs" data-active-classes="bg-secondary-container text-on-secondary-fixed font-title-md text-title-md rounded-lg"><a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="audit-logs" href="#"><span class="material-symbols-outlined text-[20px]">history</span><span>Staff Action Logs</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="store-settings" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span>Mercantile Settings</span></a></nav></div><div class="p-space-md bg-surface-container-low"><div class="flex items-center justify-between text-text-muted font-label-sm text-label-sm"><span>Django v5.1 LTS</span><span class="flex items-center gap-1 text-stock-in font-label-badge text-label-badge"><span class="inline-block w-2 h-2 rounded-full bg-stock-in"></span>DB Synced</span></div></div></aside><div class="pl-64"><main class="w-full pt-14 bg-surface-canvas min-h-screen"><div class="flex flex-col w-full">
+<!-- Sub-header Breadcrumb Bar -->
+<div class="w-full bg-surface-subtle px-margin py-space-sm flex flex-wrap items-center justify-between gap-space-sm">
+<nav class="flex items-center gap-space-xs font-label-sm text-label-sm text-text-muted">
+<a class="hover:text-primary transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[15px]">home</span>
+<span>Home</span>
+</a>
+<span class="material-symbols-outlined text-[13px] text-text-faint">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Catalog &amp; Inventory</a>
+<span class="material-symbols-outlined text-[13px] text-text-faint">chevron_right</span>
+<span class="font-title-md text-title-md text-text-primary">Stock Audits &amp; Ledger</span>
+<span class="font-label-badge text-label-badge bg-surface-container-high px-1.5 py-0.5 rounded text-text-faint tracking-wider uppercase ml-1">core_stock_auditorium</span>
+</nav>
+<div class="flex items-center gap-space-md">
+<span class="inline-flex items-center gap-1.5 font-label-badge text-label-badge px-space-sm py-0.5 rounded-full bg-badge-paid-bg text-badge-paid-text font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-stock-in animate-pulse"></span>
+        Lock Daemon: Active
+      </span>
+<span class="font-label-sm text-label-sm text-text-faint hidden sm:inline">Thread: worker-04.p921</span>
+</div>
+</div>
+<!-- Primary Page Header -->
+<div class="w-full bg-surface-card px-margin py-space-lg shadow-sm">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="space-y-1">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">Catalog Stock Audits &amp; Real-Time Inventory Control</h1>
+</div>
+<p class="font-body-md text-body-md text-text-muted max-w-4xl">
+          Atomic database ledger monitoring, batch inventory reconciliation, and safety buffer enforcement across all regional fulfillment bins.
+        </p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="inline-flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-surface-subtle hover:bg-surface-container-high text-text-primary font-label-md text-label-md transition-all active:scale-[0.99] shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-text-muted">download</span>
+<span>Export Manifest (CSV)</span>
+</button>
+<button class="inline-flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-surface-subtle hover:bg-surface-container-high text-text-primary font-label-md text-label-md transition-all active:scale-[0.99] shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-text-muted">sync</span>
+<span>Run Database Re-Index</span>
+</button>
+<button class="inline-flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-all active:scale-[0.99] shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Adjust Stock Units</span>
+</button>
+</div>
+</div>
+</div>
+<!-- KPI Metric Summary Strip -->
+<div class="px-margin pt-space-lg">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- Card 1 -->
+<div class="bg-surface-card p-space-md rounded-xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-badge text-label-badge uppercase tracking-wider text-text-faint">Tracked SKUs</span>
+<span class="material-symbols-outlined text-[20px] text-primary">inventory_2</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-2">
+<span class="font-price-hero text-price-hero text-text-primary">18</span>
+<span class="font-label-sm text-label-sm text-stock-in font-semibold">Active</span>
+</div>
+<div class="mt-2 flex items-center justify-between text-text-faint font-label-sm text-label-sm">
+<span>1 Deprecated / Archived</span>
+<span class="font-mono text-[11px] bg-surface-subtle px-1.5 py-0.5 rounded">19 Total</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-card p-space-md rounded-xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden bg-gradient-to-br from-surface-card via-surface-card to-badge-pending-bg/40">
+<div class="flex items-center justify-between">
+<span class="font-label-badge text-label-badge uppercase tracking-wider text-stock-low">Low Stock Threshold</span>
+<span class="material-symbols-outlined text-[20px] text-stock-low">warning</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-2">
+<span class="font-price-hero text-price-hero text-stock-low">3</span>
+<span class="font-label-sm text-label-sm text-stock-low font-semibold">&lt; 5 Units</span>
+</div>
+<div class="mt-2 flex items-center gap-1 font-label-sm text-label-sm text-text-muted">
+<span class="inline-block w-2 h-2 rounded-full bg-stock-low"></span>
+<span>Allocation queue throttled</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-card p-space-md rounded-xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden bg-gradient-to-br from-surface-card via-surface-card to-badge-cancelled-bg/30">
+<div class="flex items-center justify-between">
+<span class="font-label-badge text-label-badge uppercase tracking-wider text-badge-cancelled-text">Out of Stock / Locked</span>
+<span class="material-symbols-outlined text-[20px] text-badge-cancelled-text">block</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-2">
+<span class="font-price-hero text-price-hero text-badge-cancelled-text">1</span>
+<span class="font-label-badge text-label-badge px-1.5 py-0.5 rounded bg-badge-cancelled-bg text-badge-cancelled-text">Cart Disabled</span>
+</div>
+<div class="mt-2 font-label-sm text-label-sm text-text-muted truncate" title="HM-HAT-0106 Camp Hatchet">
+          HM-HAT-0106 Hatchet
+        </div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-card p-space-md rounded-xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-badge text-label-badge uppercase tracking-wider text-text-faint">Inventory Valuation</span>
+<span class="material-symbols-outlined text-[20px] text-stock-in">account_balance_wallet</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-1">
+<span class="font-price-hero text-price-hero text-text-primary">$18,450</span>
+<span class="font-body-sm text-body-sm text-text-faint">.00</span>
+</div>
+<div class="mt-2 flex items-center gap-1 font-label-sm text-label-sm text-stock-in">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+<span>Warehoused Retail Equity</span>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="bg-surface-card p-space-md rounded-xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-badge text-label-badge uppercase tracking-wider text-text-faint">Discrepancy Rate</span>
+<span class="material-symbols-outlined text-[20px] text-stock-in">verified_user</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-2">
+<span class="font-price-hero text-price-hero text-stock-in">0.00%</span>
+<span class="font-label-badge text-label-badge bg-badge-paid-bg text-badge-paid-text px-1 rounded">100% Sync</span>
+</div>
+<div class="mt-2 font-label-sm text-label-sm text-text-muted truncate">
+<span class="font-mono text-[11px] text-primary font-bold">select_for_update</span> locks
+        </div>
+</div>
+</div>
+</div>
+<!-- Main Work Area: Ledger Table + Quick Inspector Panel -->
+<div class="px-margin py-space-lg">
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- Left Column (8 cols): Filters, Actions & Ledger Table -->
+<div class="xl:col-span-8 flex flex-col gap-space-md">
+<!-- Filter & Search Toolbar -->
+<div class="bg-surface-card p-space-md rounded-xl shadow-sm space-y-space-sm">
+<div class="flex flex-col sm:flex-row gap-space-sm items-center justify-between">
+<!-- Search SKU / Title / Bin -->
+<div class="relative w-full sm:w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-text-faint">search</span>
+<input class="w-full h-11 pl-10 pr-4 bg-surface-subtle rounded-lg font-body-sm text-body-sm text-text-primary placeholder:text-text-faint focus:outline-none focus:bg-surface-card focus:shadow-[0_0_0_2px_#1B4332] transition-all" placeholder="Search SKU, Product Title, Batch Code, or Warehouse Bin..." type="text"/>
+</div>
+<!-- Dropdown Filters -->
+<div class="flex flex-wrap items-center gap-space-xs w-full sm:w-auto">
+<select class="h-11 px-3 bg-surface-subtle text-text-primary rounded-lg font-label-sm text-label-sm focus:outline-none focus:bg-surface-card focus:shadow-[0_0_0_2px_#1B4332]">
+<option selected="">Category: All Divisions</option>
+<option>Apparel &amp; Outerwear</option>
+<option>Gear &amp; Provisions</option>
+<option>Home &amp; Camp Craft</option>
+</select>
+<select class="h-11 px-3 bg-surface-subtle text-text-primary rounded-lg font-label-sm text-label-sm focus:outline-none focus:bg-surface-card focus:shadow-[0_0_0_2px_#1B4332]">
+<option selected="">Warehouse: PNW Main Depot</option>
+<option>Montana Outpost Bin-2</option>
+<option>Archived Transit Hold</option>
+</select>
+<button class="h-11 px-3 bg-surface-subtle hover:bg-surface-container-high rounded-lg text-text-muted hover:text-text-primary transition-colors flex items-center gap-1 font-label-sm text-label-sm" title="Clear Filters">
+<span class="material-symbols-outlined text-[16px]">restart_alt</span>
+<span class="hidden sm:inline">Reset</span>
+</button>
+</div>
+</div>
+<!-- Status & Scope Tabs -->
+<div class="flex flex-wrap items-center gap-2 pt-2">
+<button class="px-3 py-1.5 rounded-full bg-primary-container text-on-primary font-label-badge text-label-badge tracking-wider uppercase">
+              All Units (18)
+            </button>
+<button class="px-3 py-1.5 rounded-full bg-surface-subtle hover:bg-surface-container-high text-stock-in font-label-badge text-label-badge tracking-wider uppercase transition-colors">
+              Optimal Stock (14)
+            </button>
+<button class="px-3 py-1.5 rounded-full bg-badge-pending-bg text-badge-pending-text font-label-badge text-label-badge tracking-wider uppercase transition-colors">
+              Low Stock &lt;5 (3)
+            </button>
+<button class="px-3 py-1.5 rounded-full bg-badge-cancelled-bg text-badge-cancelled-text font-label-badge text-label-badge tracking-wider uppercase transition-colors">
+              Depleted (0) (1)
+            </button>
+<button class="px-3 py-1.5 rounded-full bg-surface-subtle hover:bg-surface-container-high text-text-faint font-label-badge text-label-badge tracking-wider uppercase transition-colors">
+              Archived (1)
+            </button>
+</div>
+</div>
+<!-- Django Standard Admin Bulk Action Bar -->
+<div class="bg-surface-subtle px-space-md py-space-sm rounded-xl flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider font-semibold">Action:</span>
+<select class="h-9 px-3 bg-surface-card text-text-primary rounded-lg font-label-sm text-label-sm focus:outline-none focus:shadow-[0_0_0_2px_#1B4332]">
+<option selected="">Flag Selected for Batch Reorder / Restock</option>
+<option>Re-calculate Available Stock (Flush locks)</option>
+<option>Lock SKU for Physical Stocktaking Cycle</option>
+<option>Mark Selected as Deprecated / Discontinue</option>
+</select>
+<button class="h-9 px-4 rounded-lg bg-surface-card hover:bg-primary hover:text-on-primary text-text-primary font-label-sm text-label-sm font-semibold transition-colors shadow-sm">
+              Go
+            </button>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-badge text-label-badge bg-surface-card px-2 py-1 rounded text-primary font-bold">1 of 18 SKUs selected</span>
+<span class="text-text-faint font-body-sm text-body-sm">•</span>
+<span class="font-label-sm text-label-sm text-text-muted">Select all 18 SKUs in database</span>
+</div>
+</div>
+<!-- Comprehensive Stock Ledger Table -->
+<div class="bg-surface-card rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-subtle font-label-badge text-label-badge uppercase tracking-wider text-text-faint">
+<th class="py-3 px-4 w-8">
+<input class="w-4 h-4 rounded text-primary focus:ring-0 accent-primary cursor-pointer" type="checkbox"/>
+</th>
+<th class="py-3 px-3">SKU &amp; Batch Code</th>
+<th class="py-3 px-4">Item Details</th>
+<th class="py-3 px-3">Depot Bin</th>
+<th class="py-3 px-3 text-right">On-Hand</th>
+<th class="py-3 px-3 text-right">Reserved</th>
+<th class="py-3 px-3 text-right">Available</th>
+<th class="py-3 px-3 text-right">Unit Price</th>
+<th class="py-3 px-4 text-center">Status</th>
+<th class="py-3 px-3 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-sm text-body-sm">
+<!-- Row 1: Low Stock Highlighted (Selected in Inspector) -->
+<tr class="bg-secondary-container/20 hover:bg-secondary-container/30 transition-colors group cursor-pointer">
+<td class="py-3.5 px-4">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-0 accent-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-mono text-[13px] font-bold text-text-primary">HM-DUF-042</div>
+<div class="font-mono text-[11px] text-text-faint">BTC-2024-C9</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-subtle flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Rugged olive green waxed canvas duffle bag with vegetable tanned bridle leather handles and solid brass hardware on warm neutral studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASSOYLARYExrMy-rkjm5kRuN7K2pxXhgnodfychn6huL-mr2c318YHSWkKMDIKCqabpToQWULUtmsHxDpvv9N5Dakz7ozaNzzwgSn1cTGmkxeusKUBIiHDdXh-hAxEw0P-Rag0Bo7S8YgnTgvtn5_Y6pU-wtBtEnm_VfxirOT-4ZEf0l-Xro_3stJ3NyqaiXCkGYkaorNd3oGPUge9-7z_7LxgFslnjyGUX5yp_Lde"/>
+</div>
+<div class="min-w-0">
+<div class="font-title-md text-title-md text-text-primary truncate">Rugged Utility Duffle Bag</div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-label-badge text-label-badge px-1.5 py-0.5 rounded bg-surface-subtle text-text-muted">Gear &amp; Provisions</span>
+<span class="font-label-sm text-label-sm text-text-faint truncate">18oz Duck Canvas</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3 font-mono text-[12px] text-text-muted">
+<span class="px-2 py-0.5 rounded bg-surface-subtle">A4-SEC-09</span>
+</td>
+<td class="py-3.5 px-3 text-right font-price-catalog text-price-catalog text-stock-low">
+                    5
+                  </td>
+<td class="py-3.5 px-3 text-right">
+<span class="inline-flex items-center gap-1 font-mono text-[13px] text-badge-pending-text bg-badge-pending-bg px-1.5 py-0.5 rounded font-semibold" title="Locked by active session">
+<span class="material-symbols-outlined text-[12px]">lock</span>
+                      2
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-right font-mono text-[14px] font-bold text-text-primary">
+                    3
+                  </td>
+<td class="py-3.5 px-3 text-right font-price-catalog text-price-catalog text-primary">
+                    $98.00
+                  </td>
+<td class="py-3.5 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-badge text-label-badge bg-badge-pending-bg text-badge-pending-text font-bold uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-stock-low"></span>
+                      Low Stock (3 left)
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-right">
+<button class="p-1 rounded hover:bg-surface-card text-text-muted hover:text-primary transition-colors" title="Quick edit">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Optimal Stock -->
+<tr class="hover:bg-surface-subtle/60 transition-colors group cursor-pointer">
+<td class="py-3.5 px-4">
+<input class="w-4 h-4 rounded text-primary focus:ring-0 accent-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-mono text-[13px] font-bold text-text-primary">HM-JKT-1948</div>
+<div class="font-mono text-[11px] text-text-faint">BTC-2024-J2</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-subtle flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Heritage brown waxed canvas field jacket with corduroy collar and brass storm flap snaps flat lay on weathered wood" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbNPIjhC5-m4QM8COiZ9NDQy7ZujvYG0qbjfIZB-7gmSxQ0Rt8cPalYd_GUbwI-i6MZ6xKWssMQ_X-Dpjh6XIrT9uhMIjvQ74HrDtSDEatJC52xjPwcZOZqShcGLBiVPFYP8Uegukq857PdlFGCI9D67KJTXedFC7aYjVy3rDPDfdxVq8Wuu6IYMBud3H-ou8lVSr_Vy3yDb2ldGec9YW66LPz5pkFEBY1wF4CO5GC"/>
+</div>
+<div class="min-w-0">
+<div class="font-title-md text-title-md text-text-primary truncate">Waxed Canvas Field Jacket</div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-label-badge text-label-badge px-1.5 py-0.5 rounded bg-surface-subtle text-text-muted">Apparel</span>
+<span class="font-label-sm text-label-sm text-text-faint truncate">Martexin Sailcloth</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3 font-mono text-[12px] text-text-muted">
+<span class="px-2 py-0.5 rounded bg-surface-subtle">B2-ROW-14</span>
+</td>
+<td class="py-3.5 px-3 text-right font-price-catalog text-price-catalog text-text-primary">
+                    14
+                  </td>
+<td class="py-3.5 px-3 text-right">
+<span class="font-mono text-[13px] text-text-muted">1</span>
+</td>
+<td class="py-3.5 px-3 text-right font-mono text-[14px] font-bold text-text-primary">
+                    13
+                  </td>
+<td class="py-3.5 px-3 text-right font-price-catalog text-price-catalog text-primary">
+                    $145.00
+                  </td>
+<td class="py-3.5 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-badge text-label-badge bg-badge-paid-bg text-badge-paid-text font-bold uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-stock-in"></span>
+                      Optimal Stock
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-right">
+<button class="p-1 rounded hover:bg-surface-subtle text-text-muted hover:text-primary transition-colors" title="Quick edit">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Out of Stock (Disabled on Storefront) -->
+<tr class="bg-badge-cancelled-bg/20 hover:bg-badge-cancelled-bg/30 transition-colors group cursor-pointer">
+<td class="py-3.5 px-4">
+<input class="w-4 h-4 rounded text-primary focus:ring-0 accent-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-mono text-[13px] font-bold text-badge-cancelled-text">HM-HAT-0106</div>
+<div class="font-mono text-[11px] text-text-faint">BTC-2023-H8</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-subtle flex-shrink-0">
+<img class="w-full h-full object-cover opacity-60" data-alt="Hand forged high carbon steel camp hatchet with curved hickory wood handle and hand stitched saddle leather blade mask" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjJMkkPNMjRDz5JfCxb-FKddrhhari4ZUt0te_ktVoV3SSZ1g2Uky6uGsx5o5GFzI0iR-2mpKIscdQMHyB0ZHQs9IObXB-JGvy580mhXZetU-RNbqzYWZEJZp9OOufym9EpnM7svwHcXcsyPWSXEB-F6HJ_KiWobiolcngQ2refNDpG17bSTeRRrAu1gFek6aa8Oq9Cr0ieyvzewaAJBrSnGNwQwCumgvwFQ_XTgWu"/>
+</div>
+<div class="min-w-0">
+<div class="font-title-md text-title-md text-text-primary line-through text-text-muted truncate">Forged Carbon Steel Camp Hatchet</div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-label-badge text-label-badge px-1.5 py-0.5 rounded bg-badge-cancelled-bg text-badge-cancelled-text font-bold">Storefront Cart Blocked</span>
+<span class="font-label-sm text-label-sm text-text-faint truncate">Gear &amp; Provisions</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3 font-mono text-[12px] text-text-muted">
+<span class="px-2 py-0.5 rounded bg-surface-subtle">D1-SEC-02</span>
+</td>
+<td class="py-3.5 px-3 text-right font-price-catalog text-price-catalog text-badge-cancelled-text font-bold">
+                    0
+                  </td>
+<td class="py-3.5 px-3 text-right font-mono text-[13px] text-text-faint">
+                    0
+                  </td>
+<td class="py-3.5 px-3 text-right font-mono text-[14px] font-bold text-badge-cancelled-text">
+                    0
+                  </td>
+<td class="py-3.5 px-3 text-right font-price-catalog text-price-catalog text-text-muted">
+                    $120.00
+                  </td>
+<td class="py-3.5 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-badge text-label-badge bg-badge-cancelled-bg text-badge-cancelled-text font-bold uppercase">
+<span class="material-symbols-outlined text-[13px]">remove_shopping_cart</span>
+                      Out of Stock
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-right">
+<button class="p-1 rounded hover:bg-surface-subtle text-badge-cancelled-text transition-colors" title="Restock now">
+<span class="material-symbols-outlined text-[18px]">add_box</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Cast Iron Skillet -->
+<tr class="hover:bg-surface-subtle/60 transition-colors group cursor-pointer">
+<td class="py-3.5 px-4">
+<input class="w-4 h-4 rounded text-primary focus:ring-0 accent-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-mono text-[13px] font-bold text-text-primary">HM-SKI-1002</div>
+<div class="font-mono text-[11px] text-text-faint">BTC-2024-S4</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-subtle flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Traditional 10-inch pre-seasoned cast iron skillet with heavy helper handle and assist pour spout top down overhead view" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5ce2UL32xs5lByNV_ToUa6nkMuC6Xv-datOF3x0BktJ475ZnJTXEz_4YbHrnRXJRgZNGwbclLYsRkyZ3YZ_HdvALtcLx1W565PEQrP7EY7pqO3KISi3O3nxP3WGWhUUZr0BDgOyub80dygbysKuRTx9Gj71ErIyuUrivh5oh3LDFQA0YapA6pvUbH1TrUIpCUkP0H5b-loSWyKL1RrNsYF8deJyoaUJWLcMEVXkdH"/>
+</div>
+<div class="min-w-0">
+<div class="font-title-md text-title-md text-text-primary truncate">Cast Iron Skillet (10")</div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-label-badge text-label-badge px-1.5 py-0.5 rounded bg-surface-subtle text-text-muted">Home &amp; Camp</span>
+<span class="font-label-sm text-label-sm text-text-faint truncate">Heavy Pre-seasoned</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3 font-mono text-[12px] text-text-muted">
+<span class="px-2 py-0.5 rounded bg-surface-subtle">C3-SEC-08</span>
+</td>
+<td class="py-3.5 px-3 text-right font-price-catalog text-price-catalog text-text-primary">
+                    28
+                  </td>
+<td class="py-3.5 px-3 text-right font-mono text-[13px] text-text-muted">
+                    0
+                  </td>
+<td class="py-3.5 px-3 text-right font-mono text-[14px] font-bold text-text-primary">
+                    28
+                  </td>
+<td class="py-3.5 px-3 text-right font-price-catalog text-price-catalog text-primary">
+                    $48.00
+                  </td>
+<td class="py-3.5 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-badge text-label-badge bg-badge-paid-bg text-badge-paid-text font-bold uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-stock-in"></span>
+                      Healthy Stock
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-right">
+<button class="p-1 rounded hover:bg-surface-subtle text-text-muted hover:text-primary transition-colors" title="Quick edit">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+</button>
+</td>
+</tr>
+<!-- Row 5: Camp Candle -->
+<tr class="hover:bg-surface-subtle/60 transition-colors group cursor-pointer">
+<td class="py-3.5 px-4">
+<input class="w-4 h-4 rounded text-primary focus:ring-0 accent-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-mono text-[13px] font-bold text-text-primary">HM-CAN-5001</div>
+<div class="font-mono text-[11px] text-text-faint">BTC-2024-C1</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-subtle flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Hand poured soy wax candle in amber glass apothecary jar with embossed letterpress kraft label and unbleached cotton wick" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAerudp4wWM6OvU5tAh5LtD7mV9CFiaIzUOgHy_RPews2i1HEjAyfbMVmGd5fuvJdwVum3441nKARtDWgHbC1b92dIEh6yyiEW2e-oRl2KdzEvVdMegC2y4C9Jh-5z8IiBsjcFP_PUMcaCzBYZNkwjZUxJQVCapEI1fQLEEaPMVjfZvY2l7amLISRk05axeV5OBleLQzPRsr0s3jDWBMjWDeRrTTApyTza0ixRmYbg_"/>
+</div>
+<div class="min-w-0">
+<div class="font-title-md text-title-md text-text-primary truncate">Hand-Poured Forest Camp Candle</div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-label-badge text-label-badge px-1.5 py-0.5 rounded bg-surface-subtle text-text-muted">Home &amp; Camp</span>
+<span class="font-label-sm text-label-sm text-text-faint truncate">Cedar &amp; Balsam Fir</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3 font-mono text-[12px] text-text-muted">
+<span class="px-2 py-0.5 rounded bg-surface-subtle">C1-SEC-04</span>
+</td>
+<td class="py-3.5 px-3 text-right font-price-catalog text-price-catalog text-text-primary">
+                    42
+                  </td>
+<td class="py-3.5 px-3 text-right font-mono text-[13px] text-text-muted">
+                    0
+                  </td>
+<td class="py-3.5 px-3 text-right font-mono text-[14px] font-bold text-text-primary">
+                    42
+                  </td>
+<td class="py-3.5 px-3 text-right font-price-catalog text-price-catalog text-primary">
+                    $24.00
+                  </td>
+<td class="py-3.5 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-badge text-label-badge bg-badge-paid-bg text-badge-paid-text font-bold uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-stock-in"></span>
+                      Healthy Stock
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-right">
+<button class="p-1 rounded hover:bg-surface-subtle text-text-muted hover:text-primary transition-colors" title="Quick edit">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+</button>
+</td>
+</tr>
+<!-- Row 6: Flannel Overshirt -->
+<tr class="hover:bg-surface-subtle/60 transition-colors group cursor-pointer">
+<td class="py-3.5 px-4">
+<input class="w-4 h-4 rounded text-primary focus:ring-0 accent-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-mono text-[13px] font-bold text-text-primary">HM-FLN-9050</div>
+<div class="font-mono text-[11px] text-text-faint">BTC-2024-F7</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden bg-surface-subtle flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Heavyweight yarn-dyed brushed cotton flannel overshirt in deep forest green and navy check pattern on rustic hanger" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB52UDPsPCeHwoiGKAAV-_sKjWMWeVOlZftSc_zCGeCjj_91beCObFy7D7wfXaiD2eQC-iQLHjdveyeVLcNU3jfn0d7oFVGn35V5wxfg-QETCHWB9x07B8F5T8J0wdSloYTjsCxaka9ZBm77h8rvoNkQKh4lHUromo40eg6lFImIi7kG03lmB5hQ2KQkCJpJG2sr4pGTR6iAH-CqMGjk7DneG0IDHctmeLewQcIXsjx"/>
+</div>
+<div class="min-w-0">
+<div class="font-title-md text-title-md text-text-primary truncate">Heavyweight Flannel Overshirt</div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-label-badge text-label-badge px-1.5 py-0.5 rounded bg-surface-subtle text-text-muted">Apparel</span>
+<span class="font-label-sm text-label-sm text-text-faint truncate">10oz Brushed Yarn</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3 font-mono text-[12px] text-text-muted">
+<span class="px-2 py-0.5 rounded bg-surface-subtle">B1-ROW-03</span>
+</td>
+<td class="py-3.5 px-3 text-right font-price-catalog text-price-catalog text-text-primary">
+                    8
+                  </td>
+<td class="py-3.5 px-3 text-right">
+<span class="font-mono text-[13px] text-badge-pending-text bg-badge-pending-bg px-1.5 py-0.5 rounded">1</span>
+</td>
+<td class="py-3.5 px-3 text-right font-mono text-[14px] font-bold text-text-primary">
+                    7
+                  </td>
+<td class="py-3.5 px-3 text-right font-price-catalog text-price-catalog text-primary">
+                    $85.00
+                  </td>
+<td class="py-3.5 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-badge text-label-badge bg-surface-subtle text-text-muted font-bold uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-stock-in"></span>
+                      Moderate Stock
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-right">
+<button class="p-1 rounded hover:bg-surface-subtle text-text-muted hover:text-primary transition-colors" title="Quick edit">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination & Count Status -->
+<div class="bg-surface-subtle px-space-md py-space-sm flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-sm text-label-sm text-text-muted">
+<div class="flex items-center gap-space-sm">
+<span>Showing <strong class="text-text-primary font-bold">1–6</strong> of <strong class="text-text-primary font-bold">18</strong> ledger entries</span>
+<span class="text-text-faint">•</span>
+<span class="text-stock-in font-label-badge text-label-badge uppercase tracking-wider font-bold">Atomic Read Committed</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 rounded bg-surface-card text-text-faint cursor-not-allowed" disabled="">Previous</button>
+<button class="px-2.5 py-1 rounded bg-primary-container text-on-primary font-bold">1</button>
+<button class="px-2.5 py-1 rounded bg-surface-card hover:bg-surface-container-high text-text-primary transition-colors">2</button>
+<button class="px-2.5 py-1 rounded bg-surface-card hover:bg-surface-container-high text-text-primary transition-colors">3</button>
+<button class="px-2.5 py-1 rounded bg-surface-card hover:bg-surface-container-high text-text-primary transition-colors">Next</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (4 cols): Side Inspection & Quick-Adjust Drawer -->
+<div class="xl:col-span-4 flex flex-col gap-space-md">
+<!-- Inspection Panel -->
+<div class="bg-surface-card rounded-xl p-space-lg shadow-sm space-y-space-md">
+<!-- Panel Header -->
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">troubleshoot</span>
+<h2 class="font-title-md text-title-md text-text-primary tracking-tight">Active SKU Inspection</h2>
+</div>
+<span class="font-mono text-[11px] bg-badge-pending-bg text-badge-pending-text font-bold px-2 py-0.5 rounded uppercase">
+              Lock Engaged
+            </span>
+</div>
+<!-- Product Hero Card in Inspector -->
+<div class="bg-surface-subtle p-space-md rounded-xl space-y-space-sm">
+<div class="flex gap-space-sm items-start">
+<div class="w-14 h-14 rounded-lg overflow-hidden bg-surface-card flex-shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Close-up detail of heavy-duty brass zipper and stitched webbing on olive canvas duffle bag" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx8BEbiNlzR1fj6zEcGjsezZvNX4nSYxNW8aqVyMVb6TOyz_NKkSDyO0wNZWMMJnwugmWGxVQlWoruNWXBQJb3KQBu0_XHN84cTWv7FLgNhUfcXrXgwokvF-OtUIL0yMHBr8_eg9NyZOI3ed_enFr1Er-jK-a9f-OTYoSlQhq8rxguRYqsd18Wq8muULEpexhyT4asVZnlDKJSUSAKR4XYGuwFkLyp4uZrtMxaJwlo"/>
+</div>
+<div class="min-w-0">
+<span class="font-label-badge text-label-badge text-text-faint uppercase tracking-wider">SKU: HM-DUF-042</span>
+<h3 class="font-title-md text-title-md text-text-primary truncate">Rugged Utility Duffle Bag</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">Bin Depot: A4-SEC-09 (PNW Main)</p>
+</div>
+</div>
+<!-- Live Inventory Breakdown Tiles -->
+<div class="grid grid-cols-3 gap-2 pt-space-xs text-center">
+<div class="bg-surface-card p-2 rounded-lg shadow-sm">
+<div class="font-label-badge text-label-badge text-text-faint uppercase">On-Hand</div>
+<div class="font-headline-sm text-headline-sm text-text-primary font-bold mt-1">5</div>
+</div>
+<div class="bg-surface-card p-2 rounded-lg shadow-sm">
+<div class="font-label-badge text-label-badge text-badge-pending-text uppercase">In Cart</div>
+<div class="font-headline-sm text-headline-sm text-badge-pending-text font-bold mt-1">2</div>
+</div>
+<div class="bg-surface-card p-2 rounded-lg shadow-sm">
+<div class="font-label-badge text-label-badge text-stock-in uppercase">Available</div>
+<div class="font-headline-sm text-headline-sm text-stock-in font-bold mt-1">3</div>
+</div>
+</div>
+<!-- Cart Hold Details -->
+<div class="bg-badge-pending-bg/60 p-space-sm rounded-lg flex items-start gap-2">
+<span class="material-symbols-outlined text-stock-low text-[18px] flex-shrink-0 mt-0.5">lock_clock</span>
+<div class="font-body-sm text-body-sm text-badge-pending-text">
+<strong>2 units reserved</strong> by Alistair Vance (#HM-89402-ORD). Atomic lock expires in <span class="font-mono font-bold">04:12</span> min.
+              </div>
+</div>
+<div class="font-label-sm text-label-sm text-text-muted italic bg-surface-card p-space-sm rounded-lg">
+              Storefront messaging: “Only 5 remaining in stock — Strict allocation enforced at checkout”
+            </div>
+</div>
+<!-- Quick Manual Adjustment Form -->
+<form class="space-y-space-md" onsubmit="event.preventDefault();">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-bold text-text-primary uppercase tracking-wider">Quick Manual Ledger Adjustment</span>
+<span class="font-mono text-[11px] text-text-faint">atomic_tx_v2</span>
+</div>
+<!-- Adjustment Type Radio / Segments -->
+<div class="space-y-1.5">
+<label class="font-label-sm text-label-sm text-text-muted">Adjustment Type</label>
+<div class="grid grid-cols-3 gap-1.5 p-1 bg-surface-subtle rounded-lg">
+<button class="py-1.5 px-2 rounded-md bg-surface-card shadow-sm font-label-badge text-label-badge text-primary font-bold uppercase transition-all" type="button">
+                  + Received
+                </button>
+<button class="py-1.5 px-2 rounded-md hover:bg-surface-card/60 text-text-muted font-label-badge text-label-badge uppercase transition-all" type="button">
+                  - Discrepancy
+                </button>
+<button class="py-1.5 px-2 rounded-md hover:bg-surface-card/60 text-text-muted font-label-badge text-label-badge uppercase transition-all" type="button">
+                  Return
+                </button>
+</div>
+</div>
+<!-- Units to Apply Stepper -->
+<div class="space-y-1.5">
+<label class="font-label-sm text-label-sm text-text-muted">Units to Apply</label>
+<div class="flex items-center h-11 bg-surface-subtle rounded-lg overflow-hidden p-1">
+<button class="w-10 h-full flex items-center justify-center rounded-md bg-surface-card text-text-primary hover:bg-surface-container-high transition-colors font-bold text-lg" type="button">-</button>
+<input class="flex-1 text-center bg-transparent font-title-md text-title-md text-text-primary font-bold focus:outline-none" type="text" value="+ 10 units"/>
+<button class="w-10 h-full flex items-center justify-center rounded-md bg-surface-card text-text-primary hover:bg-surface-container-high transition-colors font-bold text-lg" type="button">+</button>
+</div>
+<p class="font-label-sm text-label-sm text-stock-in flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">info</span>
+                New projected ledger on-hand: <strong>15 units</strong>
+</p>
+</div>
+<!-- Reason / PO Reference -->
+<div class="space-y-1.5">
+<label class="font-label-sm text-label-sm text-text-muted">Reason / Purchase Order Reference</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[16px] text-text-faint">receipt</span>
+<input class="w-full h-11 pl-9 pr-3 bg-surface-subtle rounded-lg font-mono text-[13px] text-text-primary focus:outline-none focus:bg-surface-card focus:shadow-[0_0_0_2px_#1B4332]" type="text" value="PO-2024-PNW-8819"/>
+</div>
+</div>
+<!-- Safety Checkboxes -->
+<div class="space-y-2 pt-1 font-label-sm text-label-sm text-text-primary">
+<label class="flex items-start gap-2.5 cursor-pointer">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-0 accent-primary mt-0.5 cursor-pointer" type="checkbox"/>
+<span class="leading-tight text-text-muted">
+                  Commit update inside atomic transaction block (<code class="font-mono text-[11px] text-primary">db_concurrency_lock</code>)
+                </span>
+</label>
+<label class="flex items-start gap-2.5 cursor-pointer">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-0 accent-primary mt-0.5 cursor-pointer" type="checkbox"/>
+<span class="leading-tight text-text-muted">
+                  Broadcast WebSocket inventory refresh to storefront clients immediately
+                </span>
+</label>
+</div>
+<!-- Action Buttons -->
+<div class="pt-space-sm space-y-2">
+<button class="w-full py-3 px-space-md rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md font-bold transition-all active:scale-[0.99] flex items-center justify-center gap-2 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Save Inventory Adjustment</span>
+</button>
+<button class="w-full py-2.5 px-space-md rounded-lg bg-surface-subtle hover:bg-surface-container-high text-text-primary font-label-md text-label-md transition-colors flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px] text-text-muted">history</span>
+<span>View Full Change Log History</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Real-time Synchronization Diagnostics Widget -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-badge text-label-badge uppercase tracking-wider text-text-faint">Lock Engine Health</span>
+<span class="inline-flex items-center gap-1 font-mono text-[11px] text-stock-in bg-badge-paid-bg px-2 py-0.5 rounded-full font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-stock-in"></span>
+              99.998% Uptime
+            </span>
+</div>
+<div class="space-y-2">
+<div>
+<div class="flex justify-between font-label-sm text-label-sm text-text-muted mb-1">
+<span>Active Connection Pool</span>
+<span class="font-mono text-text-primary">12 / 64 Conns</span>
+</div>
+<div class="w-full h-1.5 bg-surface-subtle rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 18.75%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm text-text-muted mb-1">
+<span>Row Lock Contention Latency</span>
+<span class="font-mono text-stock-in">1.2ms Avg</span>
+</div>
+<div class="w-full h-1.5 bg-surface-subtle rounded-full overflow-hidden">
+<div class="bg-stock-in h-full rounded-full" style="width: 8%"></div>
+</div>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-between text-text-faint font-label-badge text-label-badge uppercase">
+<span>Cache: Redis v7.2-Cluster</span>
+<span>Cluster: us-west-pnw-1</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Operational Telemetry Bar matching SCREEN_2 -->
+<div class="w-full bg-surface-subtle px-margin py-3 mt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-sm font-label-sm text-label-sm text-text-muted">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-stock-in"></span>
+<span class="font-mono text-[12px] text-text-primary">
+        Django ORM Concurrency Guard: <strong>select_for_update()</strong> active across inventory mutation pipelines
+      </span>
+</div>
+<div class="flex items-center gap-space-md font-mono text-[11px] text-text-faint">
+<span>Django 5.1.2 LTS</span>
+<span>•</span>
+<span>PostgreSQL 16.4</span>
+<span>•</span>
+<span class="text-stock-in font-bold">Staff Session Active (admin_staff)</span>
+</div>
+</div>
+</div></main></div></body></html>

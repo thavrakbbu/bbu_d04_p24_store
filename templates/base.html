@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fbfbf9">
+    <title>{% block title %}Heritage Mercantile{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Manrope:wght@600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --surface-canvas: #FBFBF9;
+            --surface-card: #FFFFFF;
+            --surface-subtle: #F4F2EC;
+            --surface-container: #EEEEEB;
+            --primary: #012D1D;
+            --primary-container: #1B4332;
+            --on-primary: #FFFFFF;
+            --text-primary: #1A1D1A;
+            --text-muted: #5F655E;
+            --text-faint: #8E948C;
+            --stock-in: #2D6A4F;
+            --stock-out: #858B82;
+            --badge-paid-bg: #E8F5E9;
+            --badge-paid-text: #1E4620;
+            --border-hairline: #E2DFD8;
+        }
+
+        body.font-sans,
+        .font-sans {
+            font-family: "Hanken Grotesk", sans-serif;
+        }
+
+        .font-display {
+            font-family: Manrope, sans-serif;
+        }
+
+        .bg-surface-canvas { background-color: var(--surface-canvas); }
+        .bg-surface-card { background-color: var(--surface-card); }
+        .bg-surface-card\/90 { background-color: rgb(255 255 255 / 90%); }
+        .bg-surface-card\/95 { background-color: rgb(255 255 255 / 95%); }
+        .bg-surface-subtle { background-color: var(--surface-subtle); }
+        .bg-surface-container { background-color: var(--surface-container); }
+        .bg-primary { background-color: var(--primary); }
+        .bg-primary-container { background-color: var(--primary-container); }
+        .bg-stock-in { background-color: var(--stock-in); }
+        .bg-stock-out { background-color: var(--stock-out); }
+        .bg-badge-paid-bg { background-color: var(--badge-paid-bg); }
+        .text-primary-container { color: var(--primary-container); }
+        .text-on-primary { color: var(--on-primary); }
+        .text-on-surface { color: var(--text-primary); }
+        .text-on-surface-variant { color: #414844; }
+        .text-text-primary { color: var(--text-primary); }
+        .text-text-muted { color: var(--text-muted); }
+        .text-text-faint { color: var(--text-faint); }
+        .text-stock-in { color: var(--stock-in); }
+        .text-stock-out { color: var(--stock-out); }
+        .text-badge-paid-text { color: var(--badge-paid-text); }
+        .border-border-hairline { border-color: var(--border-hairline); }
+        .hover\:bg-surface-container:hover { background-color: var(--surface-container); }
+        .hover\:bg-primary:hover { background-color: var(--primary); }
+        .hover\:text-primary-container:hover { color: var(--primary-container); }
+        .focus\:border-primary-container:focus { border-color: var(--primary-container); }
+        .focus\:ring-primary-container\/20:focus { --tw-ring-color: rgb(27 67 50 / 20%); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-surface-canvas font-sans text-on-surface antialiased">
+    <header class="sticky top-0 z-30 border-b border-border-hairline bg-surface-card/95 backdrop-blur-md">
+        <div class="mx-auto flex min-h-20 max-w-[1280px] flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:flex-nowrap lg:px-8">
+            <a href="{% url 'store:product_list' %}" class="flex shrink-0 items-center gap-2 text-lg font-bold tracking-tight text-text-primary">
+                <span class="material-symbols-outlined text-primary-container" aria-hidden="true">storefront</span>
+                <span>Heritage Mercantile</span>
+            </a>
+
+            <form action="{% url 'store:product_list' %}" method="get" role="search" class="order-3 w-full lg:order-none lg:mx-4 lg:max-w-md lg:flex-1">
+                <label for="site-search" class="sr-only">Search products</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-text-faint" aria-hidden="true">search</span>
+                    <input id="site-search" type="search" name="q" value="{{ request.GET.q|default:'' }}"
+                           placeholder="Search the catalog..."
+                           class="h-11 w-full rounded-lg border border-border-hairline bg-surface-subtle pl-10 pr-4 text-sm text-text-primary placeholder:text-text-faint focus:border-primary-container focus:outline-none focus:ring-2 focus:ring-primary-container/20">
+                </div>
+            </form>
+
+            <nav class="flex shrink-0 items-center gap-3">
+                <a href="{% url 'store:product_list' %}" class="hidden text-sm font-semibold text-on-surface-variant transition-colors hover:text-primary-container sm:inline">
+                    Shop
+                </a>
+                {% if request.user.is_staff and request.user.is_active %}
+                <a href="{% url 'store:admin_dashboard' %}" class="text-sm font-semibold text-primary-container transition-colors hover:underline">
+                    Manage
+                </a>
+                {% endif %}
+                <a href="{% url 'store:cart_detail' %}" class="inline-flex items-center gap-2 rounded-lg bg-surface-subtle px-3.5 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-container">
+                    <span class="material-symbols-outlined text-[20px] text-primary-container" aria-hidden="true">shopping_bag</span>
+                    <span>Cart</span>
+                    <span class="rounded-full bg-primary-container px-2 py-0.5 text-xs font-bold text-on-primary">
+                        {{ cart|length|default:0 }}
+                    </span>
+                </a>
+                {% if request.user.is_authenticated %}
+                <span class="hidden text-sm font-semibold text-text-muted lg:inline">{{ request.user.get_username }}</span>
+                <form method="post" action="{% url 'store:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="text-sm font-semibold text-on-surface-variant transition-colors hover:text-primary-container">
+                        Sign out
+                    </button>
+                </form>
+                {% else %}
+                <a href="{% url 'store:login' %}" class="text-sm font-semibold text-on-surface-variant transition-colors hover:text-primary-container">
+                    Sign in
+                </a>
+                <a href="{% url 'store:register' %}" class="rounded-lg bg-primary-container px-3 py-2 text-sm font-semibold text-on-primary transition-colors hover:bg-primary">
+                    Register
+                </a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    {% if messages %}
+    <div class="mx-auto mt-4 w-full max-w-[1280px] space-y-2 px-4 sm:px-6 lg:px-8" aria-live="polite">
+        {% for message in messages %}
+        <div class="rounded-lg border px-4 py-3 text-sm {% if message.tags == 'error' %}border-red-200 bg-red-50 text-red-700{% else %}border-emerald-200 bg-emerald-50 text-emerald-900{% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main class="mx-auto w-full max-w-[1280px] flex-1 px-4 py-8 sm:px-6 lg:px-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="mt-12 border-t border-border-hairline bg-surface-subtle">
+        <div class="mx-auto flex max-w-[1280px] flex-col gap-3 px-4 py-8 text-sm text-text-muted sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+            <p class="font-display font-semibold text-text-primary">Heritage Mercantile</p>
+            <p>Thoughtful goods, made for lasting utility.</p>
+        </div>
+    </footer>
+</body>
+</html>

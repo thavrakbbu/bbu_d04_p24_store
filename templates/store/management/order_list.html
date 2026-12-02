@@ -1,0 +1,90 @@
+{% extends "store/management/base.html" %}
+
+{% block title %}Orders{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <p class="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-admin-primary">Fulfillment</p>
+    <h1 class="font-display text-3xl font-bold tracking-tight">Orders</h1>
+    <p class="mt-2 text-sm text-admin-muted">{{ order_count }} order{{ order_count|pluralize }} match your filters.</p>
+</div>
+
+<form method="get" class="mb-5 grid gap-3 rounded-xl border border-admin-line bg-card p-4 shadow-sm sm:grid-cols-[minmax(0,1fr)_220px_auto] sm:items-end">
+    <div>
+        {{ filters.q.label_tag }}
+        {{ filters.q }}
+    </div>
+    <div>
+        {{ filters.status.label_tag }}
+        {{ filters.status }}
+    </div>
+    <div class="flex gap-2">
+        <button type="submit" class="h-10 rounded-lg bg-admin-primary px-4 text-sm font-bold text-white hover:bg-admin-primary-container">Filter</button>
+        <a href="{% url 'store:admin_order_list' %}" class="inline-flex h-10 items-center rounded-lg border border-admin-line px-4 text-sm font-semibold hover:bg-subtle">Reset</a>
+    </div>
+</form>
+
+<div class="overflow-hidden rounded-xl border border-admin-line bg-card shadow-sm">
+    <div class="overflow-x-auto">
+        <table class="w-full min-w-[860px] text-left text-sm">
+            <thead class="bg-subtle text-xs uppercase tracking-wide text-admin-muted">
+                <tr>
+                    <th scope="col" class="px-4 py-3 font-bold">Order</th>
+                    <th scope="col" class="px-4 py-3 font-bold">Customer</th>
+                    <th scope="col" class="px-4 py-3 font-bold">Placed</th>
+                    <th scope="col" class="px-4 py-3 font-bold">Payment</th>
+                    <th scope="col" class="px-4 py-3 font-bold">Status</th>
+                    <th scope="col" class="px-4 py-3 text-right font-bold">Total</th>
+                    <th scope="col" class="px-4 py-3 text-right font-bold">Action</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200">
+                {% for order in orders %}
+                <tr class="hover:bg-stone-50">
+                    <td class="px-4 py-3">
+                        <a href="{% url 'store:admin_order_detail' order.id %}" class="font-bold text-admin-primary hover:underline">#{{ order.id }}</a>
+                        <p class="mt-1 text-xs text-admin-muted">{{ order.items.count }} item{{ order.items.count|pluralize }}</p>
+                    </td>
+                    <td class="px-4 py-3">
+                        <p class="font-semibold">{{ order.full_name }}</p>
+                        <p class="mt-1 text-xs text-admin-muted">{{ order.email }}</p>
+                    </td>
+                    <td class="px-4 py-3 text-admin-muted">{{ order.created_at|date:"M j, Y · H:i" }}</td>
+                    <td class="px-4 py-3 text-admin-muted">{{ order.get_payment_method_display }}</td>
+                    <td class="px-4 py-3">
+                        <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-bold {% if order.status == 'PENDING' %}bg-amber-50 text-amber-800{% elif order.status == 'PAID' %}bg-emerald-50 text-emerald-800{% elif order.status == 'SHIPPED' %}bg-sky-50 text-sky-800{% elif order.status == 'DELIVERED' %}bg-teal-50 text-teal-800{% else %}bg-red-50 text-red-800{% endif %}">
+                            {{ order.get_status_display }}
+                        </span>
+                    </td>
+                    <td class="px-4 py-3 text-right font-bold">${{ order.total_cost|floatformat:2 }}</td>
+                    <td class="px-4 py-3 text-right">
+                        <a href="{% url 'store:admin_order_detail' order.id %}" aria-label="Manage order #{{ order.id }}" class="inline-flex items-center gap-1 rounded-lg bg-admin-primary px-3 py-2 text-xs font-bold text-white transition hover:bg-admin-primary-container">
+                            Manage
+                            <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="px-4 py-12 text-center text-sm text-admin-muted">No orders match those filters.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="mt-4 flex items-center justify-between text-sm" aria-label="Order pages">
+    <span class="text-admin-muted">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    <div class="flex gap-2">
+        {% if page_obj.has_previous %}
+        <a href="?{{ request.GET.urlencode }}&page={{ page_obj.previous_page_number }}" class="rounded-lg border border-admin-line bg-card px-3 py-2 font-semibold hover:bg-subtle">Previous</a>
+        {% endif %}
+        {% if page_obj.has_next %}
+        <a href="?{{ request.GET.urlencode }}&page={{ page_obj.next_page_number }}" class="rounded-lg border border-admin-line bg-card px-3 py-2 font-semibold hover:bg-subtle">Next</a>
+        {% endif %}
+    </div>
+</nav>
+{% endif %}
+{% endblock %}

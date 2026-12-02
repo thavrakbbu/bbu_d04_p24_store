@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout — Heritage Mercantile{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-6xl space-y-6">
+    <nav aria-label="Checkout progress" class="flex items-center gap-3 text-sm">
+        <a href="{% url 'store:cart_detail' %}" class="inline-flex items-center gap-2 font-semibold text-primary-container hover:underline">
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-primary-container text-xs text-on-primary">1</span>
+            Cart
+        </a>
+        <span class="h-px w-8 bg-border-hairline" aria-hidden="true"></span>
+        <span aria-current="step" class="inline-flex items-center gap-2 font-semibold text-primary-container">
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-primary-container text-xs text-on-primary">2</span>
+            Checkout
+        </span>
+        <span class="h-px w-8 bg-border-hairline" aria-hidden="true"></span>
+        <span class="inline-flex items-center gap-2 text-text-faint">
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-surface-container text-xs">3</span>
+            Confirmation
+        </span>
+    </nav>
+
+    <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <section class="space-y-5">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-[0.16em] text-primary-container">Secure order placement</p>
+                <h1 class="mt-1 font-display text-3xl font-bold tracking-tight text-text-primary">Shipping and payment</h1>
+                <p class="mt-2 text-sm leading-6 text-text-muted">Enter the contact and delivery details for this order.</p>
+            </div>
+
+            <form method="post" class="space-y-5">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                <div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+
+                <section class="space-y-4 rounded-xl border border-border-hairline bg-surface-card p-5 shadow-sm sm:p-6">
+                    <div class="flex items-center gap-3 border-b border-border-hairline pb-4">
+                        <span class="material-symbols-outlined text-xl text-primary-container" aria-hidden="true">person</span>
+                        <div>
+                            <h2 class="font-display font-bold text-text-primary">Contact details</h2>
+                            <p class="text-xs text-text-muted">Used for order updates and delivery coordination.</p>
+                        </div>
+                    </div>
+
+                    {% for field in form %}
+                    {% if field.name != "payment_method" %}
+                    <div>
+                        <label for="{{ field.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-text-primary">
+                            {{ field.label }}{% if field.field.required %}<span class="text-red-700" aria-hidden="true"> *</span>{% endif %}
+                        </label>
+                        {{ field }}
+                        {% if field.help_text %}<p class="mt-1 text-xs text-text-muted">{{ field.help_text }}</p>{% endif %}
+                        {% if field.errors %}
+                        <p class="mt-1 text-sm text-red-700" role="alert">{{ field.errors|striptags }}</p>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </section>
+
+                {% if account_form %}
+                <details class="rounded-xl border border-border-hairline bg-surface-card p-5 shadow-sm sm:p-6" {% if create_account_requested %}open{% endif %}>
+                    <summary class="cursor-pointer font-display font-bold text-text-primary">Create an account with this order</summary>
+                    <p class="mt-2 text-sm text-text-muted">Save your order under a login so you can use the same account on future visits.</p>
+                    <label class="mt-4 flex items-start gap-3 text-sm font-semibold text-text-primary">
+                        <input type="checkbox" name="create_account" value="on" {% if create_account_requested %}checked{% endif %} class="mt-1 h-4 w-4 rounded border-border-hairline text-primary-container">
+                        <span>Create an account using the email above</span>
+                    </label>
+                    {% if account_form.non_field_errors %}
+                    <div class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+                        {{ account_form.non_field_errors }}
+                    </div>
+                    {% endif %}
+                    <div class="mt-4 space-y-4">
+                        {% for field in account_form %}
+                        <div>
+                            <label for="{{ field.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-text-primary">{{ field.label }}<span class="text-red-700" aria-hidden="true"> *</span></label>
+                            {{ field }}
+                            {% if field.help_text %}<div class="mt-1 text-xs leading-5 text-text-muted">{{ field.help_text }}</div>{% endif %}
+                            {% if field.errors %}<p class="mt-1 text-sm text-red-700" role="alert">{{ field.errors|striptags }}</p>{% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <p class="mt-4 text-sm text-text-muted">
+                        Already registered?
+                        <a href="{% url 'store:login' %}?next={% url 'store:checkout' %}" class="font-semibold text-primary-container hover:underline">Sign in</a>
+                    </p>
+                </details>
+                {% endif %}
+
+                {% for field in form %}
+                {% if field.name == "payment_method" %}
+                <fieldset class="space-y-4 rounded-xl border border-border-hairline bg-surface-card p-5 shadow-sm sm:p-6">
+                    <legend class="sr-only">{{ field.label }}</legend>
+                    <div class="flex items-center gap-3 border-b border-border-hairline pb-4">
+                        <span class="material-symbols-outlined text-xl text-primary-container" aria-hidden="true">payments</span>
+                        <div>
+                            <h2 class="font-display font-bold text-text-primary">{{ field.label }}</h2>
+                            <p class="text-xs text-text-muted">Choose the payment method for this order.</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        {% for option in field %}
+                        <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-border-hairline bg-surface-canvas p-4 transition-colors hover:bg-surface-subtle">
+                            {{ option.tag }}
+                            <span class="text-sm font-semibold text-text-primary">{{ option.choice_label }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                    <p class="rounded-lg bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900">
+                        Online card processing is not configured. Choosing a digital method records your preference but does not charge a card.
+                    </p>
+                    {% if field.errors %}
+                    <p class="text-sm text-red-700" role="alert">{{ field.errors|striptags }}</p>
+                    {% endif %}
+                </fieldset>
+                {% endif %}
+                {% endfor %}
+
+                <button type="submit" class="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary-container px-5 text-sm font-semibold text-on-primary shadow-sm transition-colors hover:bg-primary">
+                    <span class="material-symbols-outlined text-lg" aria-hidden="true">lock</span>
+                    Place order
+                </button>
+                <p class="text-center text-xs text-text-muted">Your order total is ${% firstof cart.get_total_price "0.00" %}. Stock is confirmed when the order is submitted.</p>
+            </form>
+        </section>
+
+        <aside class="space-y-4 lg:sticky lg:top-24">
+            <div class="rounded-xl border border-border-hairline bg-surface-card p-5 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-display text-lg font-bold text-text-primary">Order summary</h2>
+                    <span class="rounded-full bg-surface-subtle px-2.5 py-1 text-xs font-semibold text-text-muted">{{ cart|length }} item{{ cart|length|pluralize }}</span>
+                </div>
+                <div class="mt-5 space-y-4">
+                    {% for item in cart %}
+                    <div class="flex items-center gap-3">
+                        <div class="h-16 w-14 shrink-0 overflow-hidden rounded-lg bg-surface-subtle">
+                            {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}" alt="" class="h-full w-full object-cover">
+                            {% else %}
+                            <span class="flex h-full items-center justify-center text-text-faint">
+                                <span class="material-symbols-outlined" aria-hidden="true">image</span>
+                            </span>
+                            {% endif %}
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-semibold text-text-primary">{{ item.product.name }}</p>
+                            <p class="mt-1 text-xs text-text-muted">Qty {{ item.quantity }} · ${{ item.price }} each</p>
+                        </div>
+                        <p class="shrink-0 text-sm font-semibold text-text-primary">${{ item.total_price }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="mt-5 space-y-3 border-t border-border-hairline pt-4 text-sm">
+                    <div class="flex justify-between text-text-muted">
+                        <span>Subtotal</span>
+                        <span class="font-semibold text-text-primary">${{ cart.get_total_price }}</span>
+                    </div>
+                    <div class="flex justify-between text-text-muted">
+                        <span>Shipping and taxes</span>
+                        <span>Not included</span>
+                    </div>
+                    <div class="flex justify-between border-t border-border-hairline pt-3 font-bold text-text-primary">
+                        <span>Order total</span>
+                        <span class="font-display text-lg text-primary-container">${{ cart.get_total_price }}</span>
+                    </div>
+                </div>
+                <a href="{% url 'store:cart_detail' %}" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary-container hover:underline">
+                    <span class="material-symbols-outlined text-lg" aria-hidden="true">edit</span>
+                    Edit cart
+                </a>
+            </div>
+            <div class="rounded-xl bg-surface-subtle p-4">
+                <p class="flex items-center gap-2 font-semibold text-text-primary">
+                    <span class="material-symbols-outlined text-primary-container" aria-hidden="true">verified_user</span>
+                    Inventory validation
+                </p>
+                <p class="mt-2 text-sm leading-6 text-text-muted">The order is created only after all item quantities pass the stock check.</p>
+            </div>
+        </aside>
+    </div>
+</div>
+{% endblock %}

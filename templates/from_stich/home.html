@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-canvas":"#FBFBF9","on-background":"#1a1c1a","on-tertiary-fixed-variant":"#673a39","outline-variant":"#c1c8c2","tertiary":"#401b1b","tertiary-fixed":"#ffdad8","on-secondary":"#ffffff","surface-container-lowest":"#ffffff","on-tertiary-fixed":"#331111","badge-pending-text":"#8F5C0A","border-strong":"#C5C1B6","surface-container":"#eeeeeb","surface-subtle":"#F4F2EC","tertiary-fixed-dim":"#f5b7b4","surface":"#f9faf6","surface-dim":"#dadad7","on-primary-fixed-variant":"#274e3d","error":"#ba1a1a","badge-paid-text":"#1E4620","stock-low":"#B07D1E","outline":"#717973","badge-cancelled-text":"#912B1B","badge-paid-bg":"#E8F5E9","on-primary-container":"#86af99","on-primary-fixed":"#002114","text-muted":"#5F655E","on-tertiary":"#ffffff","on-secondary-fixed-variant":"#354c3b","on-secondary-fixed":"#092012","secondary-fixed":"#cee9d3","surface-container-high":"#e8e8e5","surface-variant":"#e2e3e0","on-error":"#ffffff","tertiary-container":"#5a302f","on-tertiary-container":"#d29895","surface-container-low":"#f3f4f1","surface-bright":"#f9faf6","badge-pending-bg":"#FEF7E6","border-hairline":"#E2DFD8","badge-shipped-bg":"#EBF3FB","badge-shipped-text":"#134B80","stock-out":"#858B82","on-surface":"#1a1c1a","primary-fixed-dim":"#a5d0b9","badge-delivered-text":"#0F5146","text-faint":"#8E948C","badge-delivered-bg":"#E8F8F5","inverse-on-surface":"#f0f1ee","background":"#f9faf6","secondary-container":"#cce6d0","primary-fixed":"#c1ecd4","on-error-container":"#93000a","badge-cancelled-bg":"#FDF0ED","secondary-fixed-dim":"#b3cdb7","secondary":"#4c6452","stock-in":"#2D6A4F","on-surface-variant":"#414844","surface-container-highest":"#e2e3e0","text-primary":"#1A1D1A","error-container":"#ffdad6","on-secondary-container":"#506856","on-primary":"#ffffff","primary":"#012d1d","inverse-primary":"#a5d0b9","surface-tint":"#3f6653","primary-container":"#1b4332","inverse-surface":"#2f312f","surface-card":"#FFFFFF"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"gutter-mobile":"1rem","margin":"2.5rem","space-lg":"1.5rem","space-xl":"2.5rem","gutter":"1.5rem","space-md":"1rem","margin-mobile":"1.25rem","space-xs":"0.25rem","space-sm":"0.5rem","space-2xl":"4rem"},fontFamily:{"headline-lg":["Manrope"],"label-badge":["Hanken Grotesk"],"label-md":["Hanken Grotesk"],"headline-sm":["Manrope"],"body-md":["Hanken Grotesk"],"price-hero":["Manrope"],"body-lg":["Hanken Grotesk"],"display-lg":["Manrope"],"title-md":["Manrope"],"label-sm":["Hanken Grotesk"],"body-sm":["Hanken Grotesk"],"headline-md":["Manrope"],"price-catalog":["Manrope"],"headline-lg-mobile":["Manrope"]},fontSize:{"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.015em",fontWeight:"700"}],"label-badge":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"700"}],"label-md":["14px",{lineHeight:"20px",letterSpacing:"0.01em",fontWeight:"500"}],"headline-sm":["20px",{lineHeight:"28px",fontWeight:"600"}],"body-md":["15px",{lineHeight:"24px",fontWeight:"400"}],"price-hero":["28px",{lineHeight:"36px",letterSpacing:"-0.02em",fontWeight:"700"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"display-lg":["44px",{lineHeight:"52px",letterSpacing:"-0.02em",fontWeight:"700"}],"title-md":["16px",{lineHeight:"24px",fontWeight:"600"}],"label-sm":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"body-sm":["13px",{lineHeight:"20px",fontWeight:"400"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"price-catalog":["18px",{lineHeight:"24px",fontWeight:"700"}],"headline-lg-mobile":["26px",{lineHeight:"34px",letterSpacing:"-0.01em",fontWeight:"700"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-surface-card/95 backdrop-blur-md shadow-[0_1px_8px_rgba(27,67,50,0.05)]"><div class="h-20 max-w-[1280px] mx-auto px-gutter flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-md shrink-0"><img alt="Heritage Mercantile Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAaBQxL-rmjS-C2V_6ayro_uItdJOBdToAFMBl86X29a4JV4H9JUPgYXr4JZ5jRN8wq7xXyIKBCUknLg9zHAjnsIeR7wkcrd1Nl1ovzqUhWcLqnCccsBd32A1mJpWsRT41bTNmMZaohACRHXkaf8yxgfEj6WPtFSQb1XPFJOAgq79C0rskMaHbKRde73XIqeoy3MDd_wc_OYr1UMYiKs8Bbdn4wqJsc2p3mDSxJ4xUvlA"/><a class="font-title-md text-title-md text-text-primary tracking-tight" data-path="catalog" href="#">Heritage Mercantile</a></div><div class="flex-1 max-w-lg mx-space-md hidden md:block"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-space-sm text-outline pointer-events-none text-[20px]">search</span><input class="w-full h-11 pl-10 pr-space-md bg-surface-subtle text-text-primary placeholder:text-text-faint font-body-sm text-body-sm rounded-lg border-0 outline-none focus:ring-2 focus:ring-primary-container transition-all" placeholder="Search catalog, apparel, gear..." type="text"/></div></div><nav class="hidden lg:flex items-center gap-space-lg shrink-0" data-active-classes="text-primary font-semibold"><a aria-current="page" class="transition-colors text-primary font-semibold" data-path="catalog" href="#">Catalog / Shop</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="categories" href="#">Categories</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="our-story" href="#">Our Story</a></nav><div class="flex items-center gap-space-md shrink-0"><a class="flex items-center gap-space-xs px-space-md py-space-sm bg-surface-subtle hover:bg-surface-container rounded-lg text-text-primary transition-colors" data-path="cart-and-checkout" href="#"><span class="material-symbols-outlined text-[20px] text-primary-container">shopping_bag</span><span class="font-label-sm text-label-sm font-semibold">Cart</span><span class="px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary font-label-badge text-label-badge">2</span></a><div class="flex items-center pl-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAal6hR9MCnW5lGxqstekDOuARwOnFSLtWP54jYEx6SUhSFbDQ3YaSomTtgbZL5uqKee3R-OQQpsdHmhxKdTH7043QSnLRzSXwNQOqvLURpl9GGstyCTL7UTcRikZBYK2KWX1w69GXNyrNeSNql2QH5YjNfHVUxe-fS4uZ4dxgKubp65J6BA9y8uV2ZT5pta_a4GNDpqw-fsQ5jayJYOyVZRPKoqIX2_MZipQ5hFLGj"/></div></div></div></header><main class="w-full pt-20 bg-surface-canvas min-h-screen"><div class="flex flex-col w-full">
+<!-- Sub-Hero Editorial Banner -->
+<section class="relative w-full bg-surface-canvas overflow-hidden">
+<div class="max-w-[1280px] mx-auto px-gutter py-space-xl md:py-space-2xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
+<div class="lg:col-span-8 flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs text-text-muted">
+<span class="font-label-badge text-label-badge uppercase tracking-widest text-primary-container font-bold">Standard Issue Provisions</span>
+<span class="text-border-strong text-xs">•</span>
+<span class="font-label-badge text-label-badge text-text-faint">Batch Release No. 24</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-text-primary tracking-tight max-w-2xl">
+            Timeless Goods Built for the Long Haul.
+          </h1>
+<p class="font-body-lg text-body-lg text-text-muted max-w-xl leading-relaxed">
+            Elevated utilitarian apparel, field-tested canvas bags, and cast kitchen implements engineered with provenance, strict stock transparency, and authentic hand craftsmanship.
+          </p>
+<div class="flex flex-wrap items-center gap-space-md pt-space-xs text-text-muted">
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-stock-in">sync_saved_locally</span>
+<span>Atomic Inventory Guaranteed</span>
+</div>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-stock-in">shield</span>
+<span>Heritage Lifetime Warranty</span>
+</div>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-stock-in">local_shipping</span>
+<span>Despatched within 24 Hours</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-4 flex justify-end">
+<div class="relative w-full max-w-xs bg-surface-card rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-badge text-label-badge text-text-muted uppercase">Inventory Status</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-badge-paid-bg text-badge-paid-text font-label-badge text-label-badge font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-stock-in"></span> Live Sync
+              </span>
+</div>
+<div class="grid grid-cols-3 gap-space-xs py-space-xs text-center">
+<div class="bg-surface-subtle p-2 rounded-lg">
+<span class="block font-headline-sm text-headline-sm text-text-primary font-bold">18</span>
+<span class="block font-label-badge text-label-badge text-text-muted">Active SKUs</span>
+</div>
+<div class="bg-surface-subtle p-2 rounded-lg">
+<span class="block font-headline-sm text-headline-sm text-stock-in font-bold">17</span>
+<span class="block font-label-badge text-label-badge text-text-muted">In Stock</span>
+</div>
+<div class="bg-surface-subtle p-2 rounded-lg">
+<span class="block font-headline-sm text-headline-sm text-tertiary font-bold">1</span>
+<span class="block font-label-badge text-label-badge text-text-muted">Archived</span>
+</div>
+</div>
+<div class="pt-space-xs flex items-center justify-between text-text-faint font-label-sm text-label-sm">
+<span>Updated 3 mins ago</span>
+<span class="font-semibold text-text-muted">Django ORM v5.1</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Toast Notification Container -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-space-sm bg-primary-container text-on-primary px-space-md py-space-sm rounded-lg shadow-xl" id="cart-toast">
+<span class="material-symbols-outlined text-[20px] text-primary-fixed">check_circle</span>
+<span class="font-body-sm text-body-sm font-medium" id="cart-toast-message">Added to cart successfully</span>
+</div>
+<!-- Storefront Main Section (Two-Column Asymmetric Layout) -->
+<section class="w-full max-w-[1280px] mx-auto px-gutter pb-space-2xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Sidebar: Filters & Facets -->
+<aside class="lg:col-span-3 w-full flex flex-col gap-space-lg sticky top-24">
+<!-- Category Navigation Panel -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between pb-space-sm">
+<h3 class="font-title-md text-title-md text-text-primary">Departments</h3>
+<span class="font-label-badge text-label-badge text-text-muted uppercase">Catalog</span>
+</div>
+<div class="flex flex-col gap-1.5" id="category-filter-group">
+<button class="category-btn w-full flex items-center justify-between px-space-sm py-2 rounded-lg bg-surface-subtle font-label-md text-label-md font-semibold text-text-primary transition-colors text-left" data-category="all" type="button">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary-container">dashboard</span>
+                All Products
+              </span>
+<span class="font-label-badge text-label-badge text-text-muted px-2 py-0.5 rounded-full bg-surface-card">18</span>
+</button>
+<button class="category-btn w-full flex items-center justify-between px-space-sm py-2 rounded-lg hover:bg-surface-subtle font-label-md text-label-md text-on-surface-variant hover:text-text-primary transition-colors text-left" data-category="apparel" type="button">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-text-muted">apparel</span>
+                Apparel
+              </span>
+<span class="font-label-badge text-label-badge text-text-muted px-2 py-0.5 rounded-full bg-surface-subtle">8</span>
+</button>
+<button class="category-btn w-full flex items-center justify-between px-space-sm py-2 rounded-lg hover:bg-surface-subtle font-label-md text-label-md text-on-surface-variant hover:text-text-primary transition-colors text-left" data-category="gear" type="button">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-text-muted">backpack</span>
+                Gear &amp; Provisions
+              </span>
+<span class="font-label-badge text-label-badge text-text-muted px-2 py-0.5 rounded-full bg-surface-subtle">6</span>
+</button>
+<button class="category-btn w-full flex items-center justify-between px-space-sm py-2 rounded-lg hover:bg-surface-subtle font-label-md text-label-md text-on-surface-variant hover:text-text-primary transition-colors text-left" data-category="home" type="button">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-text-muted">cottage</span>
+                Home &amp; Camp
+              </span>
+<span class="font-label-badge text-label-badge text-text-muted px-2 py-0.5 rounded-full bg-surface-subtle">4</span>
+</button>
+</div>
+</div>
+<!-- Inventory Integrity Facet -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-sm">
+<h3 class="font-title-md text-title-md text-text-primary pb-space-sm">Availability</h3>
+<div class="flex flex-col gap-2.5">
+<label class="flex items-center gap-2.5 cursor-pointer">
+<input checked="" class="w-4 h-4 accent-primary-container cursor-pointer" name="stock_filter" type="radio" value="all"/>
+<span class="font-body-sm text-body-sm text-text-primary font-medium">All Mercantile Stock</span>
+</label>
+<label class="flex items-center gap-2.5 cursor-pointer">
+<input class="w-4 h-4 accent-primary-container cursor-pointer" name="stock_filter" type="radio" value="in-stock"/>
+<span class="font-body-sm text-body-sm text-text-primary font-medium flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-stock-in"></span> In Stock Only
+              </span>
+</label>
+</div>
+</div>
+<!-- Price Range Slider -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between pb-space-xs">
+<h3 class="font-title-md text-title-md text-text-primary">Price Ceiling</h3>
+<span class="font-label-md text-label-md font-bold text-primary-container" id="price-display">$150</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-faint pb-space-sm">Filter archival provisions by maximum cost</p>
+<input class="w-full h-1.5 bg-surface-subtle rounded-lg appearance-none cursor-pointer accent-primary-container" id="price-range" max="150" min="20" step="5" type="range" value="150"/>
+<div class="flex items-center justify-between pt-2 font-label-badge text-label-badge text-text-muted">
+<span>$20</span>
+<span>$85</span>
+<span>$150</span>
+</div>
+</div>
+<!-- Provenance Trust Card -->
+<div class="bg-surface-subtle rounded-xl p-space-md flex flex-col gap-2">
+<span class="font-label-badge text-label-badge uppercase tracking-wider text-text-muted">Operational Standard</span>
+<p class="font-body-sm text-body-sm text-text-muted leading-relaxed">
+            Every transaction deducts live units within transactional database barriers. Historical orders capture accurate price snapshots.
+          </p>
+<a class="font-label-sm text-label-sm text-primary-container font-semibold hover:underline inline-flex items-center gap-1 mt-1" data-path="our-story" href="#">
+            Read our fabrication charter <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</aside>
+<!-- Main Column: Catalog Toolbar & Products Grid -->
+<div class="lg:col-span-9 w-full flex flex-col gap-space-md">
+<!-- Catalog Header Toolbar -->
+<div class="bg-surface-card rounded-xl p-space-md shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-text-primary font-bold" id="catalog-title">Featured Provisions</h2>
+<span class="font-label-badge text-label-badge px-2 py-0.5 rounded-full bg-surface-subtle text-text-muted">6 Items Listed</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<label class="font-label-sm text-label-sm text-text-muted whitespace-nowrap" for="catalog-sort">Sort by:</label>
+<select class="h-9 px-space-sm bg-surface-subtle text-text-primary font-body-sm text-body-sm rounded-lg outline-none focus:ring-1 focus:ring-primary-container cursor-pointer" id="catalog-sort">
+<option value="featured">Featured Curations</option>
+<option value="price-asc">Price: Low to High</option>
+<option value="price-desc">Price: High to Low</option>
+<option value="stock-desc">Available Stock</option>
+</select>
+</div>
+</div>
+<!-- Product Cards Grid (3 Columns on Desktop, 2 on Tablet, 1 on Mobile) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-space-md" id="product-grid">
+<!-- Card 1: Waxed Canvas Field Jacket -->
+<article class="product-item group flex flex-col bg-surface-card rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-200" data-category="apparel" data-price="145" data-stock="14">
+<div class="relative w-full aspect-[4/5] bg-surface-subtle overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Rugged classic British-tan waxed canvas field jacket with brass snap buttons and dark corduroy collar resting on vintage timber table in natural warm mercantile studio lighting with deep forest green accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCe3IZLebFyFukmZ7V5GnzyafE3p3d4GeU2WDUCahODlN_IY8xagnzWEGc4qrfagmPWbqUJCqF5Jo9qJ7H3Y3Bcqjbq7VgQi6RHPFJM4sI5gB4yQas4erhdfzrvjFk5btyfN3vA1cJgietTTw4M7Lz-GKMBPDrAEokyFsHivp69yfVOn3kNPNFtje8rcBT23A2YmFAuk-3t6j9WbmR_e9t0unShbQ_9Ew_VId3qqJf"/>
+<!-- Badges Container -->
+<div class="absolute top-3 left-3 flex flex-col gap-1 items-start">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-badge-paid-bg text-badge-paid-text font-label-badge text-label-badge font-bold shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-stock-in"></span> In Stock (14 left)
+                </span>
+</div>
+<span class="absolute top-3 right-3 px-2 py-1 rounded-md bg-surface-card/90 backdrop-blur-xs font-label-badge text-label-badge font-semibold text-text-muted">
+                Apparel
+              </span>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-start justify-between gap-2">
+<h3 class="font-title-md text-title-md text-text-primary font-semibold group-hover:text-primary-container transition-colors">
+                    Waxed Canvas Field Jacket
+                  </h3>
+<span class="font-price-catalog text-price-catalog text-primary-container font-bold shrink-0">$145.00</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted line-clamp-2">
+                  Weatherproof 12oz Martexin sailcloth jacket equipped with antiqued solid brass fasteners and deep utility bellows pockets.
+                </p>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-space-xs">
+<a class="h-10 inline-flex items-center justify-center px-3 bg-surface-subtle hover:bg-surface-container rounded-lg text-text-primary font-label-sm text-label-sm font-semibold transition-colors" data-path="product-detail" href="#">
+                  View Item
+                </a>
+<button class="h-10 inline-flex items-center justify-center gap-1.5 px-3 bg-primary-container text-on-primary hover:bg-primary active:scale-[0.99] rounded-lg font-label-sm text-label-sm font-medium transition-all shadow-xs" onclick="addToCart('Waxed Canvas Field Jacket', 145.00)" type="button">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2: Rugged Utility Duffle Bag (Low Stock) -->
+<article class="product-item group flex flex-col bg-surface-card rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-200" data-category="gear" data-price="98" data-stock="5">
+<div class="relative w-full aspect-[4/5] bg-surface-subtle overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Heavyweight olive drab cotton duck canvas duffle bag with vegetable-tanned bridle leather handles, solid copper rivets, and heavy brass dual zippers displayed in an artisan workshop atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2qesLQfXHUWOmrlrHaMccbhFTEJjHedjwQ9m2vqoTIckwvGIHE34wPzTJJFBx6aSQz-mlHAazsXeLGMEM8EtpViITeCQYIxVHiw9iu1sVVSBfJDqtccD-agXvo1dm8p4owe-nWKoy3oB1h2vY0VylXg7heiTaU5MUU6EZNZGdctNpJh4ued_dHKQvJG6eAvynq9-k-12meUtNdntz-8sRXHmxJEFVifPIcMo0vFXm"/>
+<!-- Low Stock Pill -->
+<div class="absolute top-3 left-3 flex flex-col gap-1 items-start">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-badge-pending-bg text-badge-pending-text font-label-badge text-label-badge font-bold shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-stock-low"></span> Only 5 left
+                </span>
+</div>
+<span class="absolute top-3 right-3 px-2 py-1 rounded-md bg-surface-card/90 backdrop-blur-xs font-label-badge text-label-badge font-semibold text-text-muted">
+                Gear
+              </span>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-start justify-between gap-2">
+<h3 class="font-title-md text-title-md text-text-primary font-semibold group-hover:text-primary-container transition-colors">
+                    Rugged Utility Duffle Bag
+                  </h3>
+<span class="font-price-catalog text-price-catalog text-primary-container font-bold shrink-0">$98.00</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted line-clamp-2">
+                  Constructed from 18oz double-fill duck canvas, full-grain bridle leather straps, and storm-proof end flaps.
+                </p>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-space-xs">
+<a class="h-10 inline-flex items-center justify-center px-3 bg-surface-subtle hover:bg-surface-container rounded-lg text-text-primary font-label-sm text-label-sm font-semibold transition-colors" data-path="product-detail" href="#">
+                  View Item
+                </a>
+<button class="h-10 inline-flex items-center justify-center gap-1.5 px-3 bg-primary-container text-on-primary hover:bg-primary active:scale-[0.99] rounded-lg font-label-sm text-label-sm font-medium transition-all shadow-xs" onclick="addToCart('Rugged Utility Duffle Bag', 98.00)" type="button">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 3: Hand-Poured Forest Camp Candle -->
+<article class="product-item group flex flex-col bg-surface-card rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-200" data-category="home" data-price="24" data-stock="28">
+<div class="relative w-full aspect-[4/5] bg-surface-subtle overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Amber glass jar soy candle with crackling wood wick with notes of cedar, pine balsam, and charred firewood on a rustic slate pedestal in cozy warm moody light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA31FnRXhCcdUK05CFTRBaQmsjh4qU-3cP8HVDqJpsXMN-Dtoz6qALOHIxfgfGG9w-YJAGnINKTnBbfiQh5tohAeMc9wXBZY9PlYgxQTZz3SVoCeZTSqxB3BDpQIMT9hYXdzZVfEZ5zXyxVFc7KwykfWeLNS7Dvm5nkKfScBWTBN11FqVt3puN6q2XqKqn2mSlZkvsuyUn1HDgEqkzuZdGzYD5oWaoUVNESsCCD2R4e"/>
+<div class="absolute top-3 left-3 flex flex-col gap-1 items-start">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-badge-paid-bg text-badge-paid-text font-label-badge text-label-badge font-bold shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-stock-in"></span> In Stock
+                </span>
+</div>
+<span class="absolute top-3 right-3 px-2 py-1 rounded-md bg-surface-card/90 backdrop-blur-xs font-label-badge text-label-badge font-semibold text-text-muted">
+                Home
+              </span>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-start justify-between gap-2">
+<h3 class="font-title-md text-title-md text-text-primary font-semibold group-hover:text-primary-container transition-colors">
+                    Hand-Poured Forest Camp Candle
+                  </h3>
+<span class="font-price-catalog text-price-catalog text-primary-container font-bold shrink-0">$24.00</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted line-clamp-2">
+                  Non-GMO pure soy wax infused with botanical pine resin, camp smoke, and wild cypress. Features a crackling hardwood wick.
+                </p>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-space-xs">
+<a class="h-10 inline-flex items-center justify-center px-3 bg-surface-subtle hover:bg-surface-container rounded-lg text-text-primary font-label-sm text-label-sm font-semibold transition-colors" data-path="product-detail" href="#">
+                  View Item
+                </a>
+<button class="h-10 inline-flex items-center justify-center gap-1.5 px-3 bg-primary-container text-on-primary hover:bg-primary active:scale-[0.99] rounded-lg font-label-sm text-label-sm font-medium transition-all shadow-xs" onclick="addToCart('Hand-Poured Forest Camp Candle', 24.00)" type="button">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 4: Cast Iron Skillet (10") -->
+<article class="product-item group flex flex-col bg-surface-card rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-200" data-category="home" data-price="48" data-stock="19">
+<div class="relative w-full aspect-[4/5] bg-surface-subtle overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Traditional 10-inch pre-seasoned cast iron skillet with ergonomic helper handle and smooth hand-ground cooking surface shot in soft morning natural mercantile daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwKjOzkWuLBjXxGnKbF1o-iePpsvvent981e0sdxM10No_MKMho9Gl0blROTlo8eYd86CwL2vGfCdkZ5ElzYGpGiEYQbwU1uvUcCXM0TSZtO2hpSlpmrXaWUtLWQmQGmyaNVRCFtIvmCkMZaCYbqGrxlcZxKAEnT5_3giRcAQymxYQ4TaHHtAR2vcg9oSYH-ZFRG8GFpxOCkc6hsVliRPfNWPpfJLl-5wh9v3od3C6"/>
+<div class="absolute top-3 left-3 flex flex-col gap-1 items-start">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-badge-paid-bg text-badge-paid-text font-label-badge text-label-badge font-bold shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-stock-in"></span> In Stock
+                </span>
+</div>
+<span class="absolute top-3 right-3 px-2 py-1 rounded-md bg-surface-card/90 backdrop-blur-xs font-label-badge text-label-badge font-semibold text-text-muted">
+                Camp
+              </span>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-start justify-between gap-2">
+<h3 class="font-title-md text-title-md text-text-primary font-semibold group-hover:text-primary-container transition-colors">
+                    Cast Iron Skillet (10")
+                  </h3>
+<span class="font-price-catalog text-price-catalog text-primary-container font-bold shrink-0">$48.00</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted line-clamp-2">
+                  Triple-seasoned with organic cold-pressed flaxseed oil. Smooth-milled interior ideal for backcountry coals or domestic ranges.
+                </p>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-space-xs">
+<a class="h-10 inline-flex items-center justify-center px-3 bg-surface-subtle hover:bg-surface-container rounded-lg text-text-primary font-label-sm text-label-sm font-semibold transition-colors" data-path="product-detail" href="#">
+                  View Item
+                </a>
+<button class="h-10 inline-flex items-center justify-center gap-1.5 px-3 bg-primary-container text-on-primary hover:bg-primary active:scale-[0.99] rounded-lg font-label-sm text-label-sm font-medium transition-all shadow-xs" onclick="addToCart('Cast Iron Skillet (10\x22)', 48.00)" type="button">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 5: Heavyweight Flannel Overshirt -->
+<article class="product-item group flex flex-col bg-surface-card rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-200" data-category="apparel" data-price="85" data-stock="11">
+<div class="relative w-full aspect-[4/5] bg-surface-subtle overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Chunky yarn-dyed plaid heavyweight flannel overshirt in forest green, charcoal, and cream with custom horn buttons folded neatly on an antique workbench." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxB1N6PGw4RCKZTRgwKuNn9ehyHrWw2mVveXoqpGJugYAjI_VMvzKGeoXcI2f-SMUU0RfTAVPZOllVdSdu2QPz7uEClhl8IEngIpJtnEk_MOJ-WtXxUYyVtu_bD5dNY0st0IoqCn4QlnNidW8-7KtHhHN083uvWch4xYKz1TiSDrJ0Co62tR9_qljo_MeS0eaoFQ3pKcUynIj083QDXfh8lWJeVJRL_4r2Wjizu2l4"/>
+<div class="absolute top-3 left-3 flex flex-col gap-1 items-start">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-badge-paid-bg text-badge-paid-text font-label-badge text-label-badge font-bold shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-stock-in"></span> In Stock
+                </span>
+</div>
+<span class="absolute top-3 right-3 px-2 py-1 rounded-md bg-surface-card/90 backdrop-blur-xs font-label-badge text-label-badge font-semibold text-text-muted">
+                Apparel
+              </span>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-start justify-between gap-2">
+<h3 class="font-title-md text-title-md text-text-primary font-semibold group-hover:text-primary-container transition-colors">
+                    Heavyweight Flannel Overshirt
+                  </h3>
+<span class="font-price-catalog text-price-catalog text-primary-container font-bold shrink-0">$85.00</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted line-clamp-2">
+                  Milled from 9.5oz brushed twill cotton with reinforced elbow patches and dual flap button chest compartments.
+                </p>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-space-xs">
+<a class="h-10 inline-flex items-center justify-center px-3 bg-surface-subtle hover:bg-surface-container rounded-lg text-text-primary font-label-sm text-label-sm font-semibold transition-colors" data-path="product-detail" href="#">
+                  View Item
+                </a>
+<button class="h-10 inline-flex items-center justify-center gap-1.5 px-3 bg-primary-container text-on-primary hover:bg-primary active:scale-[0.99] rounded-lg font-label-sm text-label-sm font-medium transition-all shadow-xs" onclick="addToCart('Heavyweight Flannel Overshirt', 85.00)" type="button">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 6: Forged Carbon Steel Camp Hatchet (Out of Stock / Sold Out per blueprint rules) -->
+<article class="product-item group flex flex-col bg-surface-card rounded-xl overflow-hidden shadow-sm opacity-90" data-category="gear" data-price="120" data-stock="0">
+<div class="relative w-full aspect-[4/5] bg-surface-subtle overflow-hidden">
+<img class="w-full h-full object-cover grayscale-[35%] group-hover:grayscale-0 transition-all duration-300" data-alt="Hand-forged carbon steel camp hatchet head with raw hammer marks and treated hickory handle, presented in a minimal heritage display." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1UiSJEsqchB2en6xUPeEO1zt-pYdSBEITmd8kaP5cdF9JYZtjaYp6BRHt0VmsCJtsjgOzrxFuduT60A8Z4TtdJBqRTb8eK4BPKLH_58l-xSoCqFHbzK7sjCsYs6byDKGjMjG_bURdSiWmwErsrbcqDzv1iBeIriInoAKWUYv3DEsZOC2-Q-ytVzhS-6zkXIxdMTzU-Rc7-xbp5miY7ucZsHRDF8CHOmv0fwolv0JG"/>
+<!-- Out of Stock Pill -->
+<div class="absolute top-3 left-3 flex flex-col gap-1 items-start">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-variant text-stock-out font-label-badge text-label-badge font-bold shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-stock-out"></span> Out of Stock
+                </span>
+</div>
+<span class="absolute top-3 right-3 px-2 py-1 rounded-md bg-surface-card/90 backdrop-blur-xs font-label-badge text-label-badge font-semibold text-text-muted">
+                Archival Gear
+              </span>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-start justify-between gap-2">
+<h3 class="font-title-md text-title-md text-text-muted font-semibold">
+                    Forged Carbon Steel Camp Hatchet
+                  </h3>
+<span class="font-price-catalog text-price-catalog text-text-muted font-bold shrink-0">$120.00</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-faint line-clamp-2">
+                  Individually forged 1060 high carbon steel head with American hickory shaft. Next smithing batch arriving next season.
+                </p>
+</div>
+<!-- Blueprint Rule: Stock==0 disabled Add to Cart -->
+<div class="grid grid-cols-2 gap-2 pt-space-xs">
+<a class="h-10 inline-flex items-center justify-center px-3 bg-surface-subtle hover:bg-surface-container rounded-lg text-text-primary font-label-sm text-label-sm font-semibold transition-colors" data-path="product-detail" href="#">
+                  View Archive
+                </a>
+<button class="h-10 inline-flex items-center justify-center gap-1.5 px-3 bg-surface-container text-stock-out cursor-not-allowed rounded-lg font-label-sm text-label-sm font-medium" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">block</span>
+<span>Sold Out</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+<!-- Empty State (Hidden initially) -->
+<div class="hidden flex-col items-center justify-center py-space-2xl bg-surface-card rounded-xl text-center p-space-lg shadow-sm" id="no-products-state">
+<span class="material-symbols-outlined text-[48px] text-text-faint pb-space-xs">inventory_2</span>
+<h3 class="font-headline-sm text-headline-sm text-text-primary font-semibold">No provisions found</h3>
+<p class="font-body-md text-body-md text-text-muted max-w-sm pt-1">
+            Try loosening your price limit or clearing active filters to view archived lots.
+          </p>
+<button class="mt-space-md px-space-md py-2 bg-surface-subtle hover:bg-surface-container text-text-primary font-label-sm text-label-sm font-semibold rounded-lg transition-colors" onclick="resetFilters()" type="button">
+            Reset All Filters
+          </button>
+</div>
+<!-- Informative Dispatch Strip -->
+<div class="bg-surface-subtle rounded-xl p-space-md flex flex-col md:flex-row items-center justify-between gap-space-md mt-space-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">package_2</span>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-text-primary">Mercantile Archival Registry</h4>
+<p class="font-body-sm text-body-sm text-text-muted">Orders placed now are queued for instant payment reconciliation and secure packing.</p>
+</div>
+</div>
+<a class="shrink-0 font-label-sm text-label-sm font-semibold text-primary-container hover:text-primary flex items-center gap-1" data-path="cart-and-checkout" href="#">
+            Review Active Cart <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Client-side Micro-Interactions Script -->
+<script>
+    (function initStorefrontFilters() {
+      const categoryButtons = document.querySelectorAll('.category-btn');
+      const stockRadios = document.querySelectorAll('input[name="stock_filter"]');
+      const priceSlider = document.getElementById('price-range');
+      const priceDisplay = document.getElementById('price-display');
+      const sortSelect = document.getElementById('catalog-sort');
+      const products = Array.from(document.querySelectorAll('.product-item'));
+      const emptyState = document.getElementById('no-products-state');
+      const catalogGrid = document.getElementById('product-grid');
+
+      let currentCategory = 'all';
+      let currentStockRule = 'all';
+      let maxPrice = 150;
+
+      function applyFilters() {
+        let visibleCount = 0;
+
+        products.forEach(card => {
+          const itemCat = card.getAttribute('data-category');
+          const itemPrice = parseFloat(card.getAttribute('data-price') || 0);
+          const itemStock = parseInt(card.getAttribute('data-stock') || 0, 10);
+
+          const matchesCat = (currentCategory === 'all' || itemCat === currentCategory);
+          const matchesStock = (currentStockRule === 'all' || (currentStockRule === 'in-stock' && itemStock > 0));
+          const matchesPrice = itemPrice <= maxPrice;
+
+          if (matchesCat && matchesStock && matchesPrice) {
+            card.style.display = 'flex';
+            visibleCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        if (visibleCount === 0) {
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+        } else {
+          emptyState.classList.add('hidden');
+          emptyState.classList.remove('flex');
+        }
+      }
+
+      // Category Switching
+      categoryButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          categoryButtons.forEach(b => {
+            b.classList.remove('bg-surface-subtle', 'font-semibold', 'text-text-primary');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.add('bg-surface-subtle', 'font-semibold', 'text-text-primary');
+          btn.classList.remove('text-on-surface-variant');
+
+          currentCategory = btn.getAttribute('data-category');
+          applyFilters();
+        });
+      });
+
+      // Stock Filter Radio
+      stockRadios.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          currentStockRule = e.target.value;
+          applyFilters();
+        });
+      });
+
+      // Price Ceiling Slider
+      if (priceSlider && priceDisplay) {
+        priceSlider.addEventListener('input', (e) => {
+          maxPrice = parseFloat(e.target.value);
+          priceDisplay.textContent = `$${maxPrice}`;
+          applyFilters();
+        });
+      }
+
+      // Sorting
+      if (sortSelect) {
+        sortSelect.addEventListener('change', (e) => {
+          const val = e.target.value;
+          const sorted = [...products];
+
+          if (val === 'price-asc') {
+            sorted.sort((a, b) => parseFloat(a.dataset.price) - parseFloat(b.dataset.price));
+          } else if (val === 'price-desc') {
+            sorted.sort((a, b) => parseFloat(b.dataset.price) - parseFloat(a.dataset.price));
+          } else if (val === 'stock-desc') {
+            sorted.sort((a, b) => parseInt(b.dataset.stock) - parseInt(a.dataset.stock));
+          }
+
+          sorted.forEach(node => catalogGrid.appendChild(node));
+        });
+      }
+
+      window.resetFilters = function() {
+        currentCategory = 'all';
+        currentStockRule = 'all';
+        maxPrice = 150;
+        if (priceSlider) priceSlider.value = 150;
+        if (priceDisplay) priceDisplay.textContent = '$150';
+        document.querySelector('input[name="stock_filter"][value="all"]').checked = true;
+        categoryButtons.forEach(b => {
+          if (b.dataset.category === 'all') {
+            b.classList.add('bg-surface-subtle', 'font-semibold', 'text-text-primary');
+          } else {
+            b.classList.remove('bg-surface-subtle', 'font-semibold', 'text-text-primary');
+          }
+        });
+        applyFilters();
+      };
+    })();
+
+    // Simple Toast Feedback for Add To Cart
+    function addToCart(title, price) {
+      const toast = document.getElementById('cart-toast');
+      const msg = document.getElementById('cart-toast-message');
+      if (!toast || !msg) return;
+
+      msg.textContent = `Added 1x ${title} ($${price.toFixed(2)}) to Cart`;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-low mt-space-2xl"><div class="max-w-[1280px] mx-auto px-gutter py-space-2xl"><div class="grid grid-cols-1 md:grid-cols-4 gap-space-xl mb-space-2xl"><div class="flex flex-col gap-space-sm"><div class="flex items-center gap-space-sm mb-space-xs"><img alt="Heritage Mercantile Logo" class="h-6 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAaBQxL-rmjS-C2V_6ayro_uItdJOBdToAFMBl86X29a4JV4H9JUPgYXr4JZ5jRN8wq7xXyIKBCUknLg9zHAjnsIeR7wkcrd1Nl1ovzqUhWcLqnCccsBd32A1mJpWsRT41bTNmMZaohACRHXkaf8yxgfEj6WPtFSQb1XPFJOAgq79C0rskMaHbKRde73XIqeoy3MDd_wc_OYr1UMYiKs8Bbdn4wqJsc2p3mDSxJ4xUvlA"/><span class="font-title-md text-title-md text-text-primary">Heritage Mercantile</span></div><p class="font-body-sm text-body-sm text-text-muted leading-relaxed">Purveyors of elevated utilitarian dry goods, durable apparel, and bespoke heritage equipment forged for lasting utility.</p><div class="flex items-center gap-space-xs text-badge-paid-text pt-space-xs"><span class="material-symbols-outlined text-[18px]">verified</span><span class="font-label-sm text-label-sm font-semibold">100% Quality Guaranteed</span></div></div><div class="flex flex-col gap-space-xs"><h4 class="font-title-md text-title-md text-text-primary mb-space-xs">Client Services</h4><a class="font-body-sm text-body-sm text-text-muted hover:text-on-surface transition-colors" data-path="order-status" href="#">Order Tracking &amp; Status</a><a class="font-body-sm text-body-sm text-text-muted hover:text-on-surface transition-colors" data-path="shipping-and-returns" href="#">Shipping &amp; Global Returns</a><a class="font-body-sm text-body-sm text-text-muted hover:text-on-surface transition-colors" data-path="repairs-and-warranty" href="#">Repairs &amp; Mercantile Warranty</a><a class="font-body-sm text-body-sm text-text-muted hover:text-on-surface transition-colors" data-path="contact" href="#">Inquiries &amp; Support</a></div><div class="flex flex-col gap-space-xs"><h4 class="font-title-md text-title-md text-text-primary mb-space-xs">Mercantile Provisions</h4><a class="font-body-sm text-body-sm text-text-muted hover:text-on-surface transition-colors" data-path="catalog" href="#">Complete Catalog</a><a class="font-body-sm text-body-sm text-text-muted hover:text-on-surface transition-colors" data-path="categories" href="#">Department Index</a><a class="font-body-sm text-body-sm text-text-muted hover:text-on-surface transition-colors" data-path="field-notes" href="#">Field Notes &amp; Care Guides</a><a class="font-body-sm text-body-sm text-text-muted hover:text-on-surface transition-colors" data-path="sustainability" href="#">Provenance &amp; Craft</a></div><div class="flex flex-col gap-space-sm"><h4 class="font-title-md text-title-md text-text-primary">Direct Despatch</h4><p class="font-body-sm text-body-sm text-text-muted">Subscribe for seasonal batch announcements and archival releases.</p><div class="flex items-center gap-space-xs"><input class="h-10 px-space-md bg-surface-card text-text-primary placeholder:text-text-faint font-body-sm text-body-sm rounded-lg border-0 outline-none flex-1" placeholder="Enter your email" type="email"/><button class="h-10 px-space-md bg-primary-container text-on-primary font-label-sm text-label-sm font-semibold rounded-lg hover:bg-primary transition-colors shrink-0" type="button">Join</button></div></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md"><p class="font-body-sm text-body-sm text-text-muted">© 2025 Heritage Mercantile Co. Built for enduring utility. All rights reserved.</p><div class="flex items-center gap-space-md"><span class="flex items-center gap-1 font-label-badge text-label-badge text-text-muted"><span class="material-symbols-outlined text-[16px]">lock</span> Encrypted Checkout</span><span class="flex items-center gap-1 font-label-badge text-label-badge text-text-muted"><span class="material-symbols-outlined text-[16px]">local_shipping</span> Carbon Neutral Transit</span><span class="flex items-center gap-1 font-label-badge text-label-badge text-text-muted"><span class="material-symbols-outlined text-[16px]">inventory_2</span> Authentic Batches</span></div></div></div></footer></body></html>

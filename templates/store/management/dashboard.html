@@ -1,0 +1,94 @@
+{% extends "store/management/base.html" %}
+
+{% block title %}Staff overview{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <p class="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-admin-primary">Backoffice overview</p>
+    <h1 class="font-display text-3xl font-bold tracking-tight text-slate-900">Store management</h1>
+    <p class="mt-2 text-sm text-admin-muted">Review current inventory and customer orders.</p>
+</div>
+
+<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    {% if perms.store.view_product %}
+    <a href="{% url 'store:admin_product_list' %}" class="rounded-xl border border-admin-line bg-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <div class="flex items-center justify-between text-sm font-semibold text-admin-muted">
+            <span>Products</span>
+            <span class="material-symbols-outlined text-admin-primary" aria-hidden="true">inventory_2</span>
+        </div>
+        <p class="mt-3 font-display text-3xl font-bold">{{ product_count }}</p>
+        <p class="mt-1 text-xs text-admin-muted">Catalog records</p>
+    </a>
+    <a href="{% url 'store:admin_product_list' %}?visibility=active" class="rounded-xl border border-admin-line bg-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <div class="flex items-center justify-between text-sm font-semibold text-admin-muted">
+            <span>Low stock</span>
+            <span class="material-symbols-outlined text-amber-700" aria-hidden="true">warning</span>
+        </div>
+        <p class="mt-3 font-display text-3xl font-bold">{{ low_stock_count }}</p>
+        <p class="mt-1 text-xs text-admin-muted">Fewer than 5 units</p>
+    </a>
+    {% endif %}
+    {% if perms.store.view_order %}
+    <a href="{% url 'store:admin_order_list' %}" class="rounded-xl border border-admin-line bg-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <div class="flex items-center justify-between text-sm font-semibold text-admin-muted">
+            <span>Orders</span>
+            <span class="material-symbols-outlined text-admin-primary" aria-hidden="true">receipt_long</span>
+        </div>
+        <p class="mt-3 font-display text-3xl font-bold">{{ order_count }}</p>
+        <p class="mt-1 text-xs text-admin-muted">All order records</p>
+    </a>
+    <a href="{% url 'store:admin_order_list' %}?status=PENDING" class="rounded-xl border border-admin-line bg-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <div class="flex items-center justify-between text-sm font-semibold text-admin-muted">
+            <span>Pending payment</span>
+            <span class="material-symbols-outlined text-amber-700" aria-hidden="true">hourglass_top</span>
+        </div>
+        <p class="mt-3 font-display text-3xl font-bold">{{ pending_order_count }}</p>
+        <p class="mt-1 text-xs text-admin-muted">Awaiting staff follow-up</p>
+    </a>
+    {% endif %}
+</div>
+
+<div class="mt-8 grid gap-6 xl:grid-cols-2">
+    {% if perms.store.view_order %}
+    <section class="overflow-hidden rounded-xl border border-admin-line bg-card shadow-sm">
+        <div class="flex items-center justify-between border-b border-admin-line px-5 py-4">
+            <div>
+                <h2 class="font-display text-lg font-bold">Recent orders</h2>
+                <p class="mt-1 text-xs text-admin-muted">Latest customer activity</p>
+            </div>
+            <a href="{% url 'store:admin_order_list' %}" class="text-sm font-bold text-admin-primary hover:underline">View all</a>
+        </div>
+        {% for order in recent_orders %}
+        <a href="{% url 'store:admin_order_detail' order.id %}" class="flex items-center justify-between gap-4 border-b border-admin-line px-5 py-4 last:border-b-0 hover:bg-subtle">
+            <div class="min-w-0">
+                <p class="truncate text-sm font-semibold">Order #{{ order.id }} · {{ order.full_name }}</p>
+                <p class="mt-1 text-xs text-admin-muted">{{ order.get_status_display }} · {{ order.created_at|date:"M j, Y" }}</p>
+            </div>
+            <span class="shrink-0 text-sm font-bold">${{ order.total_cost|floatformat:2 }}</span>
+        </a>
+        {% empty %}
+        <p class="px-5 py-8 text-center text-sm text-admin-muted">No orders have been placed yet.</p>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    <section class="rounded-xl border border-admin-line bg-card p-5 shadow-sm">
+        <h2 class="font-display text-lg font-bold">Quick actions</h2>
+        <p class="mt-1 text-sm text-admin-muted">Jump to the work area you need.</p>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+            {% if perms.store.add_product %}
+            <a href="{% url 'store:admin_product_create' %}" class="flex items-center gap-3 rounded-lg bg-subtle p-4 text-sm font-semibold transition hover:bg-emerald-50">
+                <span class="material-symbols-outlined text-admin-primary" aria-hidden="true">add_box</span>
+                Add a product
+            </a>
+            {% endif %}
+            {% if perms.store.view_order %}
+            <a href="{% url 'store:admin_order_list' %}" class="flex items-center gap-3 rounded-lg bg-subtle p-4 text-sm font-semibold transition hover:bg-emerald-50">
+                <span class="material-symbols-outlined text-admin-primary" aria-hidden="true">local_shipping</span>
+                Manage orders
+            </a>
+            {% endif %}
+        </div>
+    </section>
+</div>
+{% endblock %}
