@@ -1,15 +1,20 @@
 from decimal import Decimal
 
+from django.conf import settings
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth import login as auth_login
-from django.contrib.auth.decorators import permission_required
+from django.contrib.auth.decorators import login_required, permission_required
 from django.core.paginator import Paginator
 from django.db import transaction
 from django.contrib import messages
 from django.db.models import Max, Q
+from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from django.views.decorators.http import require_POST
+from django.views.decorators.cache import never_cache
 from .cart import Cart
+from .khqr import PaymentError, create_payment, merchant_name_from_payload, verify_payment
 from .forms import (
     CatalogFilterForm,
     CheckoutAccountForm,
@@ -20,7 +25,7 @@ from .forms import (
     ProductManagementForm,
     RegistrationForm,
 )
-from .models import Category, Order, OrderItem, Product
+from .models import Category, CustomerContact, KHQRPayment, Order, OrderItem, Product
 
 
 def product_list(request, category_slug=None):
@@ -189,21 +194,51 @@ def checkout(request):
                         product.stock -= item["quantity"]
                         product.save(update_fields=["stock"])
 
+                    if order.user_id:
+                        CustomerContact.objects.update_or_create(
+                            user=order.user,
+                            defaults={
+                                "full_name": order.full_name,
+                                "phone": order.phone,
+                                "address": order.address,
+                            },
+                        )
+                        if order.user.email != order.email:
+                            order.user.email = order.email
+                            order.user.save(update_fields=["email"])
+
+                    if order.payment_method == Order.PaymentMethod.KHQR:
+                        create_payment(order, form.cleaned_data["khqr_currency"])
+
                     cart.clear()
                     order_id = order.id
 
-            except ValueError as err:
+            except (ValueError, PaymentError) as err:
                 messages.error(request, str(err))
                 return redirect("store:cart_detail")
+            order_ids = request.session.get("placed_order_ids", [])
+            request.session["placed_order_ids"] = (order_ids + [order_id])[-20:]
             if new_user is not None:
                 auth_login(request, new_user)
+            if order.payment_method == Order.PaymentMethod.KHQR:
+                return redirect("store:khqr_payment", order_id=order_id)
             return redirect("store:order_success", order_id=order_id)
     else:
         initial = {}
         if request.user.is_authenticated:
+            contact = CustomerContact.objects.filter(user=request.user).first()
+            last_order = None
+            if contact is None:
+                last_order = request.user.orders.order_by("-created_at", "-pk").first()
             initial = {
-                "full_name": request.user.get_full_name() or request.user.username,
-                "email": request.user.email,
+                "full_name": (
+                    contact.full_name if contact else
+                    last_order.full_name if last_order else
+                    request.user.get_full_name() or request.user.username
+                ),
+                "email": last_order.email if last_order else request.user.email,
+                "phone": contact.phone if contact else last_order.phone if last_order else "",
+                "address": contact.address if contact else last_order.address if last_order else "",
             }
         form = OrderCreateForm(initial=initial)
         account_form = (
@@ -221,6 +256,7 @@ def checkout(request):
             "form": form,
             "account_form": account_form,
             "create_account_requested": create_account,
+            "khqr_enabled": settings.KHQR_ENABLED,
         },
     )
 
@@ -233,16 +269,120 @@ def register(request):
         request.POST if request.method == "POST" else None
     )
     if request.method == "POST" and form.is_valid():
-        user = form.save()
+        with transaction.atomic():
+            user = form.save()
+            CustomerContact.objects.create(
+                user=user,
+                full_name=form.cleaned_data["full_name"],
+                phone=form.cleaned_data["phone"],
+                address=form.cleaned_data["address"],
+            )
         auth_login(request, user)
         messages.success(request, "Your account has been created.")
         return redirect("store:product_list")
     return render(request, "registration/register.html", {"form": form})
 
 
-def order_success(request, order_id):
+def customer_order(request, order_id):
     order = get_object_or_404(Order, id=order_id)
+    if not (
+        (request.user.is_authenticated and order.user_id == request.user.pk)
+        or (order.user_id is None and order.id in request.session.get("placed_order_ids", []))
+    ):
+        raise Http404
+    return order
+
+
+@never_cache
+@login_required(login_url="store:login")
+def my_orders(request):
+    orders = request.user.orders.prefetch_related("items").order_by("-created_at", "-pk")
+    page = Paginator(orders, 20).get_page(request.GET.get("page"))
+    return render(request, "store/my_orders.html", {"page_obj": page})
+
+
+@require_POST
+def confirm_delivery(request, order_id):
+    order = customer_order(request, order_id)
+    updated = Order.objects.filter(pk=order.pk, status=Order.Status.SHIPPED).update(
+        status=Order.Status.DELIVERED, updated_at=timezone.now()
+    )
+    if updated:
+        messages.success(request, "Thank you for confirming delivery.")
+    else:
+        order.refresh_from_db(fields=["status"])
+        if order.status == Order.Status.DELIVERED:
+            messages.info(request, "This order is already marked delivered.")
+        else:
+            messages.error(request, "Delivery can only be confirmed after the order is shipped.")
+    return redirect("store:order_success", order_id=order.pk)
+
+
+@never_cache
+def order_success(request, order_id):
+    order = customer_order(request, order_id)
     return render(request, "store/order_success.html", {"order": order})
+
+
+@never_cache
+def khqr_payment(request, order_id):
+    order = customer_order(request, order_id)
+    payment = get_object_or_404(KHQRPayment, order=order)
+    if payment.status == KHQRPayment.Status.PAID:
+        return redirect("store:order_success", order_id=order.pk)
+    return render(request, "store/khqr_payment.html", {
+        "order": order, "payment": payment, "merchant_name": merchant_name_from_payload(payment),
+        "expired": timezone.now() >= payment.expires_at,
+    })
+
+
+def khqr_image(request, order_id):
+    import io
+    import qrcode
+    from django.http import HttpResponse
+
+    order = customer_order(request, order_id)
+    payment = get_object_or_404(KHQRPayment, order=order)
+    if (
+        payment.status != KHQRPayment.Status.PENDING
+        or order.status != Order.Status.PENDING
+        or timezone.now() >= payment.expires_at
+    ):
+        raise Http404
+    image = qrcode.make(payment.qr_payload)
+    buffer = io.BytesIO()
+    image.save(buffer, format="PNG")
+    response = HttpResponse(buffer.getvalue(), content_type="image/png")
+    response["Cache-Control"] = "no-store"
+    return response
+
+
+@require_POST
+def khqr_check(request, order_id):
+    order = customer_order(request, order_id)
+    payment = get_object_or_404(KHQRPayment, order=order)
+    if payment.status != KHQRPayment.Status.PENDING:
+        return JsonResponse({"status": payment.status.lower()})
+    try:
+        status = verify_payment(payment)
+    except PaymentError as error:
+        return JsonResponse({"status": "unavailable", "message": str(error)}, status=503)
+    return JsonResponse({"status": status})
+
+
+@staff_member_required(login_url="admin:login")
+@permission_required(("store.view_order", "store.change_order"), raise_exception=True)
+@require_POST
+def admin_khqr_check(request, order_id):
+    order = get_object_or_404(Order, pk=order_id)
+    payment = get_object_or_404(KHQRPayment, order=order)
+    try:
+        status = verify_payment(payment)
+    except PaymentError as error:
+        messages.error(request, str(error))
+    else:
+        messages.info(request, f"KHQR payment verification: {status}.")
+    return redirect("store:admin_order_detail", order_id=order.pk)
 
 
 @staff_member_required(login_url="admin:login")

@@ -53,6 +53,17 @@ class Product(models.Model):
         return reverse("store:product_detail", args=[self.slug])
 
 
+class CustomerContact(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        related_name="customer_contact",
+        on_delete=models.CASCADE,
+    )
+    full_name = models.CharField(max_length=150)
+    phone = models.CharField(max_length=30)
+    address = models.TextField()
+
+
 class Order(models.Model):
     class Status(models.TextChoices):
         PENDING = "PENDING", "Pending Payment"
@@ -64,6 +75,7 @@ class Order(models.Model):
     class PaymentMethod(models.TextChoices):
         COD = "COD", "Cash on Delivery"
         CARD = "CARD", "Card / Digital Payment"
+        KHQR = "KHQR", "Bakong KHQR"
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -120,3 +132,44 @@ class OrderItem(models.Model):
     @property
     def subtotal(self) -> Decimal:
         return self.price * self.quantity
+
+
+class KHQRPayment(models.Model):
+    class Status(models.TextChoices):
+        PENDING = "PENDING", "Pending verification"
+        PAID = "PAID", "Verified paid"
+        REVIEW = "REVIEW", "Requires staff review"
+
+    class Currency(models.TextChoices):
+        KHR = "KHR", "Cambodian riel (KHR)"
+        USD = "USD", "US dollars (USD)"
+
+    order = models.OneToOneField(Order, related_name="khqr_payment", on_delete=models.PROTECT)
+    currency = models.CharField(max_length=3, choices=Currency.choices, default=Currency.KHR)
+    amount_khr = models.PositiveBigIntegerField(null=True, blank=True)
+    amount_usd = models.DecimalField(max_digits=16, decimal_places=2, null=True, blank=True)
+    exchange_rate = models.DecimalField(max_digits=16, decimal_places=4, null=True, blank=True)
+    recipient = models.CharField(max_length=100)
+    qr_payload = models.TextField()
+    qr_md5 = models.CharField(max_length=32, unique=True)
+    transaction_hash = models.CharField(max_length=128, unique=True, null=True, blank=True)
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
+    review_reason = models.CharField(max_length=255, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField()
+    last_checked_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=(
+                    models.Q(currency="KHR", amount_khr__isnull=False, amount_usd__isnull=True, exchange_rate__isnull=False)
+                    | models.Q(currency="USD", amount_khr__isnull=True, amount_usd__isnull=False, exchange_rate__isnull=True)
+                ),
+                name="khqr_currency_amount_matches",
+            ),
+        ]
+
+    @property
+    def amount(self):
+        return self.amount_khr if self.currency == self.Currency.KHR else self.amount_usd

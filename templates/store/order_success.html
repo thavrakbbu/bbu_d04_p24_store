@@ -84,18 +84,22 @@
                                 </div>
                             </li>
                             <li class="flex gap-3">
-                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full {% if order.status == 'PAID' or order.status == 'SHIPPED' or order.status == 'DELIVERED' %}bg-badge-paid-bg text-stock-in{% else %}bg-surface-container text-text-faint{% endif %}">
-                                    <span class="material-symbols-outlined text-base" aria-hidden="true">{% if order.status == "PAID" or order.status == "SHIPPED" or order.status == "DELIVERED" %}check{% else %}payments{% endif %}</span>
+                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full {% if order.status != 'CANCELLED' and order.payment_method == 'KHQR' and order.khqr_payment.status == 'PAID' or order.status == 'PAID' %}bg-badge-paid-bg text-stock-in{% else %}bg-surface-container text-text-faint{% endif %}">
+                                    <span class="material-symbols-outlined text-base" aria-hidden="true">{% if order.status != 'CANCELLED' and order.payment_method == 'KHQR' and order.khqr_payment.status == 'PAID' or order.status == 'PAID' %}check{% else %}payments{% endif %}</span>
                                 </span>
                                 <div>
                                     <p class="text-sm font-semibold text-text-primary">Payment · {{ order.get_payment_method_display }}</p>
                                     <p class="mt-1 text-xs text-text-muted">
-                                        {% if order.status == "PAID" or order.status == "SHIPPED" or order.status == "DELIVERED" %}
+                                        {% if order.status == "CANCELLED" %}
+                                        This order is cancelled. Contact the store about any payment or refund.
+                                        {% elif order.payment_method == "KHQR" and order.khqr_payment.status == "PAID" %}
+                                        KHQR payment has been verified.
+                                        {% elif order.payment_method == "KHQR" %}
+                                        Payment has not been verified. <a class="underline" href="{% url 'store:khqr_payment' order.id %}">Check KHQR payment</a>.
+                                        {% elif order.status == "PAID" %}
                                         Payment has been marked paid.
                                         {% elif order.payment_method == "COD" %}
-                                        Payment is due on delivery.
-                                        {% elif order.status == "CANCELLED" %}
-                                        This order was cancelled before payment was recorded.
+                                        Payment is arranged on delivery; delivery confirmation does not verify payment.
                                         {% else %}
                                         Payment is pending; no online charge was processed by this store.
                                         {% endif %}
@@ -126,6 +130,8 @@
                                     <p class="mt-1 text-xs text-text-muted">
                                         {% if order.status == "DELIVERED" %}
                                         Your order has been delivered.
+                                        {% elif order.status == "SHIPPED" %}
+                                        Once your order arrives, confirm delivery below.
                                         {% else %}
                                         Delivery confirmation is not available yet.
                                         {% endif %}
@@ -133,6 +139,12 @@
                                 </div>
                             </li>
                         </ol>
+                        {% if order.status == "SHIPPED" %}
+                        <form method="post" action="{% url 'store:confirm_delivery' order.id %}" class="mt-5 print:hidden">
+                            {% csrf_token %}
+                            <button type="submit" class="rounded-lg bg-primary-container px-4 py-2 text-sm font-semibold text-on-primary hover:bg-primary">Confirm delivery</button>
+                        </form>
+                        {% endif %}
                     </div>
 
                     <div class="rounded-xl border border-border-hairline p-4 sm:p-5">
@@ -181,7 +193,10 @@
                         </p>
                         <p class="mt-2 text-sm leading-6 text-text-muted">
                             {% if order.payment_method == "COD" %}
-                            Payment is due when your order is delivered.
+                            Payment is arranged on delivery; delivery confirmation does not verify payment.
+                            {% elif order.payment_method == "KHQR" %}
+                            KHQR: {{ order.khqr_payment.get_status_display }} · {{ order.khqr_payment.amount }} {{ order.khqr_payment.currency }}.
+                            {% if order.khqr_payment.status != "PAID" and order.status != "CANCELLED" %}<a class="underline" href="{% url 'store:khqr_payment' order.id %}">Check payment</a>.{% endif %}
                             {% else %}
                             This order records a digital payment method; online payment processing is not configured.
                             {% endif %}
@@ -195,6 +210,7 @@
                     <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_back</span>
                     Continue shopping
                 </a>
+                {% if user.is_authenticated %}<a href="{% url 'store:my_orders' %}" class="inline-flex h-11 items-center justify-center rounded-lg bg-surface-subtle px-4 text-sm font-semibold text-text-primary hover:bg-surface-container">My Orders</a>{% endif %}
                 <a href="{% url 'store:cart_detail' %}" class="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary-container px-4 text-sm font-semibold text-on-primary transition-colors hover:bg-primary">
                     View cart
                     <span class="material-symbols-outlined text-lg" aria-hidden="true">shopping_bag</span>

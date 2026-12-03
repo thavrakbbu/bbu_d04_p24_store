@@ -1,0 +1,7 @@
+{
+  "name": "heritage-mercantile-khqr",
+  "private": true,
+  "dependencies": {
+    "bakong-khqr": "1.0.20"
+  }
+}

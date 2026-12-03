@@ -28,11 +28,13 @@ Do not upload your local virtual environment, `.env`, or `db.sqlite3`. This
 guide starts with a fresh SQLite database on PythonAnywhere. Keep only sample
 data in the deployed test site.
 
-From the project directory on macOS, create an archive:
+From the project directory on macOS, create a new archive. Make sure
+`../Test_Ecom.zip` does not already exist: `zip` updates existing archives and
+could otherwise retain previously included private files.
 
 ```bash
 zip -r ../Test_Ecom.zip . \
-  -x "venv/*" ".venv/*" "db.sqlite3" ".env" "media/*" \
+  -x "venv/*" ".venv/*" "node_modules/*" "db.sqlite3" ".env" ".env.*" "media/*" \
      "staticfiles/*" "*/__pycache__/*" ".DS_Store"
 ```
 
@@ -65,6 +67,14 @@ Confirm the version is Python 3.13.x and installation completed. If the
 `/usr/local/bin/python3.13` path is not available on your account, check
 **Account → System Image** and PythonAnywhere's current supported Python
 versions. The Web app and virtualenv must use the same Python version.
+
+If you intend to test KHQR, install Node.js on PythonAnywhere and, from
+`~/Test_Ecom`, run `npm ci --ignore-scripts`. The Node executable must also be
+available to the web app, not just an interactive shell; set its absolute path
+in `KHQR_NODE_EXECUTABLE`. See the KHQR section in
+[STITCH_TEMPLATE_MIGRATION.md](./STITCH_TEMPLATE_MIGRATION.md). KHQR is
+disabled by default and SQLite is only supported for explicitly enabled
+testing, not live operations.
 
 ## 3. Configure the site's secret settings: `.env`
 

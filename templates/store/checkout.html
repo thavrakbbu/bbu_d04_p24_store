@@ -43,11 +43,14 @@
                         <div>
                             <h2 class="font-display font-bold text-text-primary">Contact details</h2>
                             <p class="text-xs text-text-muted">Used for order updates and delivery coordination.</p>
+                            {% if user.is_authenticated %}
+                            <p class="text-xs text-text-muted">Changes are saved to your account for future orders, including your email.</p>
+                            {% endif %}
                         </div>
                     </div>
 
                     {% for field in form %}
-                    {% if field.name != "payment_method" %}
+                    {% if field.name != "payment_method" and field.name != "khqr_currency" %}
                     <div>
                         <label for="{{ field.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-text-primary">
                             {{ field.label }}{% if field.field.required %}<span class="text-red-700" aria-hidden="true"> *</span>{% endif %}
@@ -65,7 +68,7 @@
                 {% if account_form %}
                 <details class="rounded-xl border border-border-hairline bg-surface-card p-5 shadow-sm sm:p-6" {% if create_account_requested %}open{% endif %}>
                     <summary class="cursor-pointer font-display font-bold text-text-primary">Create an account with this order</summary>
-                    <p class="mt-2 text-sm text-text-muted">Save your order under a login so you can use the same account on future visits.</p>
+                    <p class="mt-2 text-sm text-text-muted">Save your order and contact details for future visits.</p>
                     <label class="mt-4 flex items-start gap-3 text-sm font-semibold text-text-primary">
                         <input type="checkbox" name="create_account" value="on" {% if create_account_requested %}checked{% endif %} class="mt-1 h-4 w-4 rounded border-border-hairline text-primary-container">
                         <span>Create an account using the email above</span>
@@ -112,8 +115,20 @@
                         {% endfor %}
                     </div>
                     <p class="rounded-lg bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900">
-                        Online card processing is not configured. Choosing a digital method records your preference but does not charge a card.
+                        Online card processing is not configured. Choosing card records your preference but does not charge a card.
                     </p>
+                    {% if khqr_enabled %}
+                    <fieldset id="khqr-currency-field" class="space-y-2 border-t border-border-hairline pt-4">
+                        <legend class="text-sm font-semibold text-text-primary">KHQR currency</legend>
+                        <p class="text-xs text-text-muted">For KHQR only, choose USD or KHR. KHR is converted from the USD order total at the store's configured rate. The final amount is shown before payment; the QR expires after 15 minutes.</p>
+                        {% for option in form.khqr_currency %}
+                        <label class="flex items-center gap-2 text-sm text-text-primary">{{ option.tag }} {{ option.choice_label }}</label>
+                        {% endfor %}
+                        {% if form.khqr_currency.errors %}
+                        <p class="text-sm text-red-700" role="alert">{{ form.khqr_currency.errors|striptags }}</p>
+                        {% endif %}
+                    </fieldset>
+                    {% endif %}
                     {% if field.errors %}
                     <p class="text-sm text-red-700" role="alert">{{ field.errors|striptags }}</p>
                     {% endif %}
@@ -184,4 +199,18 @@
         </aside>
     </div>
 </div>
+{% if khqr_enabled %}
+<script>
+(() => {
+    const currencyField = document.getElementById("khqr-currency-field");
+    const methods = document.querySelectorAll('input[name="payment_method"]');
+    function updateCurrencyVisibility() {
+        const selected = document.querySelector('input[name="payment_method"]:checked');
+        currencyField.hidden = !selected || selected.value !== "KHQR";
+    }
+    methods.forEach(method => method.addEventListener("change", updateCurrencyVisibility));
+    updateCurrencyVisibility();
+})();
+</script>
+{% endif %}
 {% endblock %}

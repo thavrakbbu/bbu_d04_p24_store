@@ -29,7 +29,15 @@ The storefront and custom staff management scope are implemented:
 - Customer registration, sign-in, and POST-based sign-out use Django's auth
   system. Guests can optionally create an account during checkout; that account
   is linked to the order and signed in after a successful purchase.
+- Signed-in customers can use **My Orders** to track their account's orders
+  across devices and confirm delivery after staff mark an order shipped.
+  Guests can access and confirm an order only in the session that placed it;
+  they do not get a tracking link or an account automatically. Confirmation
+  marks the order delivered, not paid, and does not issue or verify a payment.
+- Registered customers' contact details are prefilled at checkout. Successful
+  orders save changes for future orders without altering past order details.
 - The storefront's Manage link appears only for active staff accounts.
+- Optional Bakong KHQR checkout is disabled by default; see the setup below.
 - Focused rendering and behavior coverage: `store/tests.py`.
 
 Validation completed:
@@ -39,11 +47,79 @@ Validation completed:
 ./venv/bin/python manage.py test store.tests
 ```
 
-Both commands pass (26 tests). Browser checks confirmed catalog filtering,
+Browser checks confirmed catalog filtering,
 product detail and sold-out states, cart and checkout flows, and the custom
 staff overview, product list/form, and order list/detail screens. Automated
 tests cover storefront behavior, management permissions, product updates,
 order cancellation inventory handling, and customer account flows.
+
+## Optional Bakong KHQR test configuration
+
+KHQR generates a 15-minute individual dynamic QR with NBC's JavaScript SDK;
+the browser checks the server every 30 seconds while the payment page is open.
+The server checks Bakong's API and verifies the recipient, stored amount,
+currency, and transaction hash before marking an order paid. Other payment
+methods keep their existing behavior. Customers choose USD or KHR for each
+KHQR payment. Prices remain in USD; USD uses the exact order total, while KHR
+uses the configured rate and rounds half up to whole riel. Existing KHR
+payments retain their original amount and exchange rate after the migration.
+The QR card displays the merchant name encoded from `KHQR_ACCOUNT_NAME` when
+the payment was created. `KHQR_ACCOUNT_ID` remains the payment recipient and
+is used for transaction verification.
+
+1. Install Node.js, run `npm ci --ignore-scripts` in the project root, and
+   install Python packages from `requirements.txt`. Run `python manage.py
+   migrate`. Node must be available to the Django process.
+2. On the server only, add the following names to `.env` with your own values.
+   Never commit or share the token. Leave the feature disabled until reviewed.
+
+   ```dotenv
+   KHQR_ENABLED=False
+   KHQR_ALLOW_SQLITE_FOR_TESTING=False
+   KHQR_ACCOUNT_ID=your-individual-bakong-account
+   KHQR_ACCOUNT_NAME=your-account-name
+   KHQR_ACCOUNT_CITY=your-city
+   KHQR_API_TOKEN=your-bakong-open-api-token
+   KHQR_API_BASE_URL=https://api-bakong.nbc.gov.kh
+   KHQR_USD_TO_KHR_RATE=your-rate-in-riel-per-dollar
+   KHQR_NODE_EXECUTABLE=node
+   ```
+
+   Set `KHQR_NODE_EXECUTABLE` to the absolute path if Node is not on the web
+   process's PATH. The allowed official base URLs are
+   `https://api-bakong.nbc.gov.kh`, `https://sit-api-bakong.nbc.gov.kh`,
+   `https://api-bakong.nbc.org.kh`, and `https://sit-api-bakong.nbc.org.kh`.
+   Enable `KHQR_ENABLED` only after confirming the account, exchange rate,
+   connectivity, and deployment. An exchange rate is required for KHR, but
+   not USD. Missing or invalid required settings cause checkout to fail without
+   creating an order. Confirm that the configured Bakong account can receive
+   each selected currency before enabling checkout.
+3. SQLite's `select_for_update` does not provide row locks. For isolated tests
+   only, explicitly set `KHQR_ALLOW_SQLITE_FOR_TESTING=True`; never use this
+   override for real-money operations. Use a database with row-level locking,
+   such as PostgreSQL, for live payments and concurrent stock updates.
+4. On PythonAnywhere, check that the web app can reach the Bakong API. Free
+   accounts have an outbound allowlist and may not be able to access it; request
+   an allowlist addition or choose a plan with the needed access.
+5. Test using sandbox credentials and mock responses first. Production
+   credentials can transfer real money; no live payment has been tested by
+   this project setup.
+
+The [Bakong public API registration page](https://api-bakong.nbc.gov.kh/register)
+states a limit of 100 requests per day. One 15-minute checkout can use up to 30
+automatic checks, plus any manual checks; exceeding the limit can delay payment
+confirmation. Confirm your token's quota and permitted usage directly with
+Bakong before using this for a real store.
+
+Stock remains reserved for unpaid KHQR orders until staff cancel them.
+Automatic checks run only while the payment page is open; staff should use
+**Check Bakong payment** on the management order detail to reconcile payments
+after a customer leaves. This is not a background reconciliation service.
+Check before cancelling, and monitor cancelled or expired orders for late
+payments. Cancellation does not issue refunds; late or mismatched payments
+require staff review. Turning off new KHQR checkout does not prevent checking
+existing payments. Do not retry by paying another order until the previous
+payment is reconciled.
 
 ## What the Stitch file contains
 

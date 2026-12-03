@@ -84,7 +84,7 @@
                 </div>
             </form>
 
-            <nav class="flex shrink-0 items-center gap-3">
+            <nav class="flex flex-wrap items-center justify-end gap-3">
                 <a href="{% url 'store:product_list' %}" class="hidden text-sm font-semibold text-on-surface-variant transition-colors hover:text-primary-container sm:inline">
                     Shop
                 </a>
@@ -92,6 +92,9 @@
                 <a href="{% url 'store:admin_dashboard' %}" class="text-sm font-semibold text-primary-container transition-colors hover:underline">
                     Manage
                 </a>
+                {% endif %}
+                {% if request.user.is_authenticated %}
+                <a href="{% url 'store:my_orders' %}" class="text-sm font-semibold text-on-surface-variant transition-colors hover:text-primary-container">My Orders</a>
                 {% endif %}
                 <a href="{% url 'store:cart_detail' %}" class="inline-flex items-center gap-2 rounded-lg bg-surface-subtle px-3.5 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-container">
                     <span class="material-symbols-outlined text-[20px] text-primary-container" aria-hidden="true">shopping_bag</span>

@@ -1,11 +1,13 @@
 from django import forms
+from django.conf import settings
 from django.contrib.auth.forms import UserCreationForm
 from django.core.exceptions import ValidationError
 from django.utils.text import slugify
-from .models import Category, Order, Product
+from .models import Category, KHQRPayment, Order, Product
 
 
 class RegistrationForm(UserCreationForm):
+    full_name = forms.CharField(max_length=150)
     email = forms.EmailField(
         widget=forms.EmailInput(
             attrs={
@@ -14,12 +16,21 @@ class RegistrationForm(UserCreationForm):
             }
         )
     )
+    phone = forms.CharField(max_length=30)
+    address = forms.CharField(widget=forms.Textarea(attrs={"rows": 3}))
 
     class Meta(UserCreationForm.Meta):
-        fields = ("username", "email")
+        fields = ("username", "full_name", "email", "phone", "address")
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        for field_name in ("full_name", "phone", "address"):
+            self.fields[field_name].widget.attrs["class"] = (
+                "w-full rounded-lg border border-border-hairline bg-white px-3 py-2 text-sm"
+            )
+        self.fields["full_name"].widget.attrs["autocomplete"] = "name"
+        self.fields["phone"].widget.attrs["autocomplete"] = "tel"
+        self.fields["address"].widget.attrs["autocomplete"] = "street-address"
         self.fields["username"].widget.attrs.update(
             {
                 "autocomplete": "username",
@@ -112,6 +123,33 @@ class CatalogFilterForm(forms.Form):
 
 
 class OrderCreateForm(forms.ModelForm):
+    khqr_currency = forms.ChoiceField(
+        choices=KHQRPayment.Currency.choices,
+        required=False,
+        initial=KHQRPayment.Currency.KHR,
+        label="KHQR currency",
+        widget=forms.RadioSelect(),
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if not settings.KHQR_ENABLED:
+            self.fields.pop("khqr_currency")
+            self.fields["payment_method"].choices = [
+                choice for choice in Order.PaymentMethod.choices
+                if choice[0] != Order.PaymentMethod.KHQR
+            ]
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if (
+            cleaned_data.get("payment_method") == Order.PaymentMethod.KHQR
+            and not cleaned_data.get("khqr_currency")
+            and "khqr_currency" not in self.errors
+        ):
+            self.add_error("khqr_currency", "Choose a currency for KHQR payment.")
+        return cleaned_data
+
     class Meta:
         model = Order
         fields = ["full_name", "email", "phone", "address", "payment_method"]
@@ -265,6 +303,22 @@ class OrderStatusForm(forms.ModelForm):
     def clean_status(self):
         new_status = self.cleaned_data["status"]
         current_status = self.instance.status
+        if (
+            self.instance.payment_method == Order.PaymentMethod.KHQR
+            and new_status == Order.Status.PENDING
+            and KHQRPayment.objects.filter(
+                order=self.instance, status=KHQRPayment.Status.PAID
+            ).exists()
+        ):
+            raise ValidationError("A verified KHQR payment cannot be changed back to pending.")
+        if (
+            self.instance.payment_method == Order.PaymentMethod.KHQR
+            and new_status in (Order.Status.PAID, Order.Status.SHIPPED, Order.Status.DELIVERED)
+            and not KHQRPayment.objects.filter(
+                order=self.instance, status=KHQRPayment.Status.PAID
+            ).exists()
+        ):
+            raise ValidationError("KHQR payment must be verified before fulfillment.")
         if current_status == Order.Status.CANCELLED and new_status != current_status:
             raise ValidationError("Cancelled orders cannot be reopened.")
         if (

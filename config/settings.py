@@ -133,6 +133,16 @@ SESSION_COOKIE_AGE = 1209600  # 14 days
 LOGIN_REDIRECT_URL = 'store:product_list'
 LOGOUT_REDIRECT_URL = 'store:product_list'
 
+KHQR_ENABLED = env.bool('KHQR_ENABLED', default=False)
+KHQR_ALLOW_SQLITE_FOR_TESTING = env.bool('KHQR_ALLOW_SQLITE_FOR_TESTING', default=False)
+KHQR_ACCOUNT_ID = env('KHQR_ACCOUNT_ID', default='')
+KHQR_ACCOUNT_NAME = env('KHQR_ACCOUNT_NAME', default='')
+KHQR_ACCOUNT_CITY = env('KHQR_ACCOUNT_CITY', default='')
+KHQR_API_TOKEN = env('KHQR_API_TOKEN', default='')
+KHQR_API_BASE_URL = env('KHQR_API_BASE_URL', default='')
+KHQR_USD_TO_KHR_RATE = env('KHQR_USD_TO_KHR_RATE', default='')
+KHQR_NODE_EXECUTABLE = env('KHQR_NODE_EXECUTABLE', default='node')
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration

@@ -78,8 +78,20 @@
             <h2 class="font-display text-lg font-bold">Payment</h2>
             <p class="mt-3 text-sm font-semibold">{{ order.get_payment_method_display }}</p>
             <p class="mt-1 text-xs text-admin-muted">
-                {% if order.payment_method == "COD" %}Payment is due on delivery.{% else %}Online card processing is not configured for this store.{% endif %}
+                {% if order.payment_method == "COD" %}Payment is due on delivery.
+                {% elif order.payment_method == "KHQR" %}
+                KHQR: {{ order.khqr_payment.get_status_display }} · {{ order.khqr_payment.amount }} {{ order.khqr_payment.currency }}.
+                {% if order.khqr_payment.review_reason %}{{ order.khqr_payment.review_reason }}{% endif %}
+                {% if order.khqr_payment.transaction_hash %}Transaction: {{ order.khqr_payment.transaction_hash }}.{% endif %}
+                {% else %}Online card processing is not configured for this store.{% endif %}
             </p>
+            {% if order.payment_method == "KHQR" and perms.store.change_order %}
+            <p class="mt-2 text-xs text-admin-muted">Check payment before cancelling. Cancellation does not issue a refund; review any later payment manually.</p>
+            <form method="post" action="{% url 'store:admin_khqr_check' order.id %}" class="mt-3">
+                {% csrf_token %}
+                <button type="submit" class="rounded-lg bg-admin-primary px-4 py-2 text-sm font-bold text-white">Check Bakong payment</button>
+            </form>
+            {% endif %}
         </section>
     </aside>
 </div>
