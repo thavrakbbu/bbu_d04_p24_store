@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt #{{ order.id }} — Heritage Mercantile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #012D1D;
+            --primary-container: #1B4332;
+            --surface-card: #FFFFFF;
+            --surface-subtle: #F4F2EC;
+            --text-primary: #1A1D1A;
+            --text-muted: #5F655E;
+            --text-faint: #8E948C;
+            --border-hairline: #E2DFD8;
+            --stock-in: #2D6A4F;
+        }
+
+        body {
+            font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.5;
+            color: var(--text-primary);
+            background: var(--surface-card);
+        }
+
+        .receipt-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: white;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+                background: white;
+            }
+
+            .receipt-container {
+                max-width: 100%;
+                padding: 0.5in;
+                margin: 0;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .receipt-header,
+            .receipt-section {
+                page-break-inside: avoid;
+            }
+
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+        }
+
+        /* Header Section */
+        .receipt-header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .store-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: Georgia, serif;
+            letter-spacing: -1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .store-tagline {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .receipt-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-container);
+            margin-top: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .receipt-id {
+            font-size: 0.95rem;
+            color: var(--text-faint);
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Order Info */
+        .order-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--surface-subtle);
+            border-radius: 8px;
+        }
+
+        .info-block {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-faint);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .info-value.highlight {
+            font-size: 1.3rem;
+            color: var(--primary-container);
+            font-family: Georgia, serif;
+        }
+
+        .order-date {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Customer Info Section */
+        .customer-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .customer-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .info-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-field-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-faint);
+            margin-bottom: 0.4rem;
+        }
+
+        .info-field-value {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            line-height: 1.6;
+            word-break: break-word;
+        }
+
+        /* Items Table */
+        .items-section {
+            margin-bottom: 2rem;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .items-table thead {
+            background: var(--surface-subtle);
+            border-top: 2px solid var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .items-table th {
+            padding: 0.75rem;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-primary);
+        }
+
+        .items-table th:last-child {
+            text-align: right;
+        }
+
+        .items-table tbody tr {
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .items-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .items-table td {
+            padding: 1rem 0.75rem;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .item-name {
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .item-sku {
+            font-size: 0.8rem;
+            color: var(--text-faint);
+            margin-top: 0.25rem;
+        }
+
+        .item-qty,
+        .item-price,
+        .item-subtotal {
+            text-align: right;
+            font-weight: 500;
+        }
+
+        /* Summary Section */
+        .summary-section {
+            margin-top: 1.5rem;
+            border-top: 2px solid var(--primary);
+            padding-top: 1.5rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            font-size: 0.95rem;
+        }
+
+        .summary-row.subtotal {
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .summary-row.tax {
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .summary-row.total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-container);
+            padding: 1rem 0;
+            font-family: Georgia, serif;
+            border-bottom: 2px solid var(--primary-container);
+        }
+
+        .summary-row.payment-method {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-hairline);
+        }
+
+        /* Payment Status */
+        .payment-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            margin-top: 0.5rem;
+        }
+
+        .payment-status.paid {
+            background: #E8F5E9;
+            border: 1px solid #4CAF50;
+            color: #1E4620;
+            font-weight: 600;
+        }
+
+        .payment-status.pending {
+            background: #FFF3E0;
+            border: 1px solid #FF9800;
+            color: #E65100;
+            font-weight: 600;
+        }
+
+        /* Footer Section */
+        .receipt-footer {
+            border-top: 2px solid var(--primary);
+            padding-top: 1.5rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .footer-message {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .footer-details {
+            font-size: 0.8rem;
+            color: var(--text-faint);
+            border-top: 1px solid var(--border-hairline);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 1rem;
+        }
+
+        .status-badge.paid {
+            background: var(--stock-in);
+            color: white;
+        }
+
+        .status-badge.pending {
+            background: var(--text-faint);
+            color: white;
+        }
+
+        .status-badge.cancelled {
+            background: #E57373;
+            color: white;
+        }
+
+        /* Screen Only Styles */
+        @media screen {
+            .print-button-container {
+                display: flex;
+                gap: 1rem;
+                justify-content: center;
+                margin-bottom: 2rem;
+                padding-bottom: 2rem;
+                border-bottom: 2px solid var(--border-hairline);
+            }
+
+            .print-button {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                padding: 0.75rem 1.5rem;
+                background: var(--primary-container);
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-size: 1rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: background 0.2s, transform 0.1s;
+                text-decoration: none;
+            }
+
+            .print-button:hover {
+                background: var(--primary);
+                transform: translateY(-2px);
+            }
+
+            .print-button:active {
+                transform: translateY(0);
+            }
+
+            .back-button {
+                background: var(--surface-subtle);
+                color: var(--text-primary);
+            }
+
+            .back-button:hover {
+                background: var(--text-faint);
+                color: white;
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .receipt-container {
+                padding: 1rem;
+            }
+
+            .store-name {
+                font-size: 2rem;
+            }
+
+            .order-info-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .customer-info {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .items-table {
+                font-size: 0.85rem;
+            }
+
+            .items-table td {
+                padding: 0.75rem 0.5rem;
+            }
+
+            .summary-row.total {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="receipt-container">
+        <!-- Print Controls -->
+        <div class="print-button-container no-print">
+            <button onclick="window.print()" class="print-button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                Print Receipt
+            </button>
+            <a href="javascript:history.back()" class="print-button back-button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back
+            </a>
+        </div>
+
+        <!-- Header -->
+        <div class="receipt-header">
+            <div class="store-name">Heritage Mercantile</div>
+            <div class="store-tagline">Thoughtful goods, made for lasting utility</div>
+            <div class="receipt-title">RECEIPT</div>
+            <div class="receipt-id">Order #{{ order.id }}</div>
+            <div class="order-date">{{ order.created_at|date:"F j, Y · g:i A" }}</div>
+        </div>
+
+        <!-- Order Info -->
+        <div class="order-info-grid">
+            <div class="info-block">
+                <div class="info-label">Order Number</div>
+                <div class="info-value highlight">#{{ order.id }}</div>
+            </div>
+            <div class="info-block">
+                <div class="info-label">Order Date & Time</div>
+                <div class="info-value">{{ order.created_at|date:"M j, Y" }}</div>
+                <div class="order-date">{{ order.created_at|date:"g:i A" }}</div>
+            </div>
+        </div>
+
+        <!-- Customer Information -->
+        <div class="customer-section">
+            <div class="section-title">Customer Information</div>
+            <div class="customer-info">
+                <div class="info-field">
+                    <div class="info-field-label">Name</div>
+                    <div class="info-field-value">{{ order.full_name }}</div>
+                </div>
+                <div class="info-field">
+                    <div class="info-field-label">Email</div>
+                    <div class="info-field-value">{{ order.email }}</div>
+                </div>
+                <div class="info-field">
+                    <div class="info-field-label">Phone</div>
+                    <div class="info-field-value">{{ order.phone }}</div>
+                </div>
+                <div class="info-field">
+                    <div class="info-field-label">Status</div>
+                    <div class="info-field-value">{{ order.get_status_display }}</div>
+                </div>
+                <div class="info-field" style="grid-column: 1 / -1;">
+                    <div class="info-field-label">Delivery Address</div>
+                    <div class="info-field-value">{{ order.address|linebreaksbr }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Items -->
+        <div class="items-section">
+            <div class="section-title">Order Items</div>
+            <table class="items-table">
+                <thead>
+                    <tr>
+                        <th style="width: 50%">Item Description</th>
+                        <th style="width: 15%; text-align: center;">Qty</th>
+                        <th style="width: 17.5%">Unit Price</th>
+                        <th style="width: 17.5%">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order.items.all %}
+                    <tr>
+                        <td>
+                            <div class="item-name">{{ item.product.name }}</div>
+                        </td>
+                        <td style="text-align: center;">{{ item.quantity }}</td>
+                        <td class="item-price">${{ item.price|floatformat:2 }}</td>
+                        <td class="item-subtotal"><strong>${{ item.subtotal|floatformat:2 }}</strong></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <!-- Summary -->
+            <div class="summary-section">
+                <div class="summary-row subtotal">
+                    <span>Subtotal</span>
+                    <span>${{ order.total_cost|floatformat:2 }}</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total Amount Due</span>
+                    <span>${{ order.total_cost|floatformat:2 }}</span>
+                </div>
+                <div class="summary-row payment-method">
+                    <span><strong>Payment Method:</strong> {{ order.get_payment_method_display }}</span>
+                </div>
+                {% if order.payment_method == "KHQR" %}
+                    <div class="payment-status {% if order.khqr_payment.status == 'PAID' %}paid{% else %}pending{% endif %}">
+                        <span>{% if order.khqr_payment.status == 'PAID' %}✓{% else %}◆{% endif %}</span>
+                        <span>{{ order.khqr_payment.get_status_display }} · {{ order.khqr_payment.amount }} {{ order.khqr_payment.currency }}</span>
+                    </div>
+                {% elif order.status == "PAID" %}
+                    <div class="payment-status paid">
+                        <span>✓</span>
+                        <span>Paid</span>
+                    </div>
+                {% elif order.payment_method == "COD" %}
+                    <div class="payment-status pending">
+                        <span>◆</span>
+                        <span>Payment due on delivery</span>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Order Status -->
+        {% if order.status == "CANCELLED" %}
+        <div style="background: #FFEBEE; border: 2px solid #E57373; padding: 1rem; border-radius: 8px; margin-bottom: 2rem; text-align: center;">
+            <div style="font-weight: 700; color: #C62828; font-size: 1rem;">
+                ⚠ This order has been cancelled
+            </div>
+            <div style="color: #D32F2F; font-size: 0.9rem; margin-top: 0.5rem;">
+                Please contact customer service if you have questions about this order.
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Footer -->
+        <div class="receipt-footer">
+            <div class="footer-message">
+                <strong>Thank you for your purchase!</strong><br>
+                Your order is important to us. We've recorded all the details above and will process your order shortly.
+            </div>
+            <div class="footer-details">
+                <p>Order Status: <strong>{{ order.get_status_display }}</strong></p>
+                <p style="margin-top: 0.5rem;">Questions? Contact us at: support@heritagemercantile.com</p>
+                <p style="margin-top: 1rem; font-style: italic;">— Heritage Mercantile</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

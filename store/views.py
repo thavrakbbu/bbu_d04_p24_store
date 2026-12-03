@@ -325,6 +325,13 @@ def order_success(request, order_id):
 
 
 @never_cache
+def receipt(request, order_id):
+    """Generate a premium receipt for printing."""
+    order = customer_order(request, order_id)
+    return render(request, "store/receipt.html", {"order": order})
+
+
+@never_cache
 def khqr_payment(request, order_id):
     order = customer_order(request, order_id)
     payment = get_object_or_404(KHQRPayment, order=order)

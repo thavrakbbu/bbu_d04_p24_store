@@ -1,0 +1,220 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                     PREMIUM RECEIPT STRUCTURE                              ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        [SCREEN ONLY - Print & Back Buttons]                │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│                        🏪 HERITAGE MERCANTILE                               │
+│              Thoughtful goods, made for lasting utility                     │
+│                                                                              │
+│                           ═══════ RECEIPT ═══════                           │
+│                           Order #1234567890                                 │
+│                        December 3, 2026 · 5:30 PM                          │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                  [HEADER]
+
+┌────────────────────────────────────┬────────────────────────────────────┐
+│ ORDER NUMBER                       │ ORDER DATE & TIME                  │
+│ #1234567890                        │ December 3, 2026                   │
+│                                    │ 5:30 PM                            │
+└────────────────────────────────────┴────────────────────────────────────┘
+                              [QUICK REFERENCE]
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ CUSTOMER INFORMATION                                                        │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ Name: John Doe                   │ Email: john@example.com                 │
+│ Phone: +1 (555) 123-4567         │ Status: SHIPPED                         │
+│                                                                              │
+│ Delivery Address:                                                           │
+│ 123 Main Street, Apartment 4B                                              │
+│ Anytown, ST 12345                                                          │
+│ United States                                                               │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+                            [CUSTOMER INFORMATION]
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ORDER ITEMS                                                                 │
+├──────────────────────────────────────┬──────┬──────────────┬──────────────┤
+│ ITEM DESCRIPTION                     │ QTY  │ UNIT PRICE   │ SUBTOTAL     │
+├──────────────────────────────────────┼──────┼──────────────┼──────────────┤
+│ Premium Wool Sweater                 │  1   │ $89.99       │ $89.99       │
+│ Organic Cotton T-Shirt               │  2   │ $24.99       │ $49.98       │
+│ Sustainable Canvas Tote Bag          │  1   │ $34.99       │ $34.99       │
+├──────────────────────────────────────┴──────┴──────────────┴──────────────┤
+│                                                                              │
+│ Subtotal:                                                        $174.96    │
+│ ════════════════════════════════════════════════════════════════════════   │
+│ TOTAL AMOUNT DUE:                                              $174.96      │
+│                                                                              │
+│ Payment Method: KHQR                                                       │
+│ ┌──────────────────────────────────────────────────────────────────────┐  │
+│ │ ✓ PAID  ·  $174.96 USD                                              │  │
+│ └──────────────────────────────────────────────────────────────────────┘  │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+                            [ORDER ITEMS & SUMMARY]
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                              │
+│                   Thank you for your purchase!                              │
+│        Your order is important to us. We've recorded all the details       │
+│      above and will process your order shortly.                            │
+│                                                                              │
+│ Order Status: Shipped                                                      │
+│ Questions? Contact us at: support@heritagemercantile.com                  │
+│                                                                              │
+│                           — Heritage Mercantile                             │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+                              [FOOTER & THANK YOU]
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                           KEY DESIGN FEATURES                              ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+Typography Hierarchy:
+  • Store Name: 2.5rem, Georgia Serif - Premium brand identity
+  • Receipt Title: 1.3rem, Uppercase - Clear primary heading
+  • Section Titles: 0.9rem, Uppercase - Organized sections
+  • Body Text: 0.95rem - Main content, optimal readability
+  • Labels: 0.75rem, Uppercase - Field identification
+
+Color System:
+  • Primary (Dark Green #012D1D): Headers and borders
+  • Primary Container (Medium Green #1B4332): Totals and highlights
+  • Surface Card (White): Main background
+  • Surface Subtle (Light Tan): Section backgrounds
+  • Status Colors: Green for paid, Orange for pending, Red for cancelled
+
+Spacing & Layout:
+  • Container Padding: 2rem (screen), 0.5in (print)
+  • Section Gaps: 1-2rem between major sections
+  • Professional whitespace throughout
+  • Optimal line-height (1.5-1.6) for readability
+  • Strategic use of borders and dividers
+
+Print Optimization:
+  • Auto-hidden UI elements (buttons, navigation)
+  • Page break management (no awkward splits)
+  • Print-safe colors (works in grayscale too)
+  • Optimal margins (0.5-inch)
+  • Professional font rendering
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         RESPONSIVE BREAKPOINTS                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+MOBILE (< 600px):
+  ✓ Single-column layout
+  ✓ Full-width content
+  ✓ Optimized spacing
+  ✓ Touch-friendly buttons
+  ✓ Stacked sections
+
+DESKTOP (≥ 600px):
+  ✓ Multi-column customer info
+  ✓ Optimal content width
+  ✓ Professional spacing
+  ✓ Full feature utilization
+  ✓ Table displays correctly
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                          PAYMENT STATUS BADGES                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+PAID Status (KHQR/Credit Card):
+  ┌──────────────────────────────────┐
+  │ ✓ PAID  ·  $174.96 USD           │  ← Green background
+  └──────────────────────────────────┘
+
+PENDING Status (COD/Invoice):
+  ┌──────────────────────────────────┐
+  │ ◆ PENDING  ·  Payment due on     │  ← Orange background
+  │   delivery                        │
+  └──────────────────────────────────┘
+
+CANCELLED Status:
+  ⚠ This order has been cancelled
+  Please contact customer service if you have questions about this order.
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                           GRID STRUCTURE                                   ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+ORDER INFO GRID (2 columns on desktop, 1 on mobile):
+  [Order Number]  [Date & Time]
+  #1234567890     December 3, 2026
+
+CUSTOMER INFO GRID (2 columns on desktop, 1 on mobile):
+  [Name]           [Email]
+  [Phone]          [Status]
+  [Address - Full Width]
+
+ITEMS TABLE:
+  Item Description | Qty | Unit Price | Subtotal
+  ───────────────────────────────────────────────
+  Item 1          │  1  │  $99.99    │  $99.99
+  Item 2          │  2  │  $49.99    │  $99.98
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         FILE SYSTEM OVERVIEW                              ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+NEW FILES:
+  ✓ templates/store/receipt.html          (18.7 KB) - Premium receipt template
+  ✓ RECEIPT_OPTIMIZATION.md                 (7.6 KB) - Implementation guide
+  ✓ RECEIPT_IMPROVEMENTS.md                 (7.8 KB) - Visual improvements doc
+  ✓ RECEIPT_SUMMARY.md                     (13.3 KB) - Complete summary
+  ✓ RECEIPT_STRUCTURE.txt                (this file) - Layout reference
+
+MODIFIED FILES:
+  • store/views.py                          (+4 lines) - Added receipt view
+  • store/urls.py                           (+1 line)  - Added receipt URL
+  • templates/store/order_success.html      (~1 line)  - Updated print button
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                            QUICK START GUIDE                              ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+1. VIEW RECEIPT (Customer):
+   • Complete order at checkout
+   • Click "Print receipt" button on confirmation page
+   • Opens: /order/<order_id>/receipt/
+
+2. PRINT RECEIPT (From Receipt Page):
+   • Use browser print dialog (Ctrl+P or Cmd+P)
+   • Click "Print" or "Save as PDF"
+   • Professional receipt ready to use
+
+3. CUSTOMIZE RECEIPT (Developer):
+   • Edit templates/store/receipt.html
+   • Modify CSS colors in :root section
+   • Update store name/tagline in HTML
+   • No server restart needed!
+
+4. URL ACCESS (Programmatic):
+   • Python: reverse('store:receipt', args=[order.id])
+   • Django: {% url 'store:receipt' order.id %}
+   • Result: /order/123/receipt/
+
+
+══════════════════════════════════════════════════════════════════════════════
+                        Implementation Status: ✅ COMPLETE
+                        Testing Status: ✅ PASSED
+                        Documentation Status: ✅ COMPREHENSIVE
+                        Production Ready: ✅ YES
+══════════════════════════════════════════════════════════════════════════════

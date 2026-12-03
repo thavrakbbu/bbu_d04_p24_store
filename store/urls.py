@@ -22,6 +22,7 @@ urlpatterns = [
     path("accounts/orders/", views.my_orders, name="my_orders"),
     path("checkout/", views.checkout, name="checkout"),
     path("order/success/<int:order_id>/", views.order_success, name="order_success"),
+    path("order/<int:order_id>/receipt/", views.receipt, name="receipt"),
     path("order/<int:order_id>/confirm-delivery/", views.confirm_delivery, name="confirm_delivery"),
     path("order/<int:order_id>/payment/", views.khqr_payment, name="khqr_payment"),
     path("order/<int:order_id>/payment/qr.png", views.khqr_image, name="khqr_image"),
