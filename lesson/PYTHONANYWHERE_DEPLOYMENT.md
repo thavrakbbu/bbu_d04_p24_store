@@ -98,12 +98,12 @@ ALLOWED_HOSTS=yourusername.pythonanywhere.com
 ```
 
 `django-environ` already loads this file from `BASE_DIR` in
-[config/settings.py](./config/settings.py), so no extra environment-variable
+[config/settings.py](../config/settings.py), so no extra environment-variable
 package or setting is needed. Keep this file private and out of any uploaded
 archive or public static mapping.
 
 For HTTPS-only session cookies, add this directly after `DEBUG` is set in
-[config/settings.py](./config/settings.py):
+[config/settings.py](../config/settings.py):
 
 ```python
 if not DEBUG:
@@ -146,7 +146,7 @@ application = get_wsgi_application()
 ```
 
 This is the host-specific WSGI file, typically under `/var/www/`. Do not
-replace [config/wsgi.py](./config/wsgi.py); PythonAnywhere's Web tab uses its
+replace [config/wsgi.py](../config/wsgi.py); PythonAnywhere's Web tab uses its
 own WSGI configuration file to load this project.
 
 ## 6. Create the SQLite database and staff account
@@ -207,7 +207,7 @@ visitors. Do not place private files in this mapped directory. The media folder
 and SQLite file count toward the account's disk quota; back them up before
 replacing or removing project files.
 
-No change is required in [config/urls.py](./config/urls.py). Its development
+No change is required in [config/urls.py](../config/urls.py). Its development
 media route is enabled only when `DEBUG=True`; PythonAnywhere serves the
 production mapping directly.
 

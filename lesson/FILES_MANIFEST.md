@@ -13,25 +13,25 @@ Test_Ecom/
 ├── 🆕 templates/store/receipt.html          (18.7 KB)
 │   └─ Premium receipt template with embedded CSS
 │
-├── 🆕 RECEIPT_OPTIMIZATION.md                (7.5 KB)
+├── 🆕 lesson/RECEIPT_OPTIMIZATION.md          (7.5 KB)
 │   └─ Technical implementation guide & specs
 │
-├── 🆕 RECEIPT_IMPROVEMENTS.md                (8.5 KB)
+├── 🆕 lesson/RECEIPT_IMPROVEMENTS.md          (8.5 KB)
 │   └─ Design improvements & analysis
 │
-├── 🆕 RECEIPT_SUMMARY.md                    (13 KB)
+├── 🆕 lesson/RECEIPT_SUMMARY.md              (13 KB)
 │   └─ Complete project guide & overview
 │
-├── 🆕 RECEIPT_QUICK_REFERENCE.md            (9.1 KB)
+├── 🆕 lesson/RECEIPT_QUICK_REFERENCE.md      (9.1 KB)
 │   └─ Developer quick reference card
 │
-├── 🆕 RECEIPT_STRUCTURE.txt                 (17 KB)
+├── 🆕 lesson/RECEIPT_STRUCTURE.txt           (17 KB)
 │   └─ Visual layout & structure reference
 │
-├── 🆕 IMPLEMENTATION_COMPLETE.md            (12 KB)
+├── 🆕 lesson/IMPLEMENTATION_COMPLETE.md      (12 KB)
 │   └─ Project completion summary
 │
-├── 🆕 FILES_MANIFEST.md                    (this file)
+├── 🆕 lesson/FILES_MANIFEST.md               (this file)
 │   └─ Complete file listing & guide
 │
 ├── ✏️ store/views.py
