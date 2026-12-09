@@ -22,6 +22,16 @@ management, and optional KHQR payments.
    Replace the placeholder `SECRET_KEY` in `.env` with a unique development
    key.
 
+   For KHQR payments, install Node.js and the locked Node dependencies from
+   the project root:
+
+   ```sh
+   npm ci
+   ```
+
+   Configure the `KHQR_*` settings in `.env` before enabling KHQR. SQLite is
+   supported only for isolated testing, not real-money operations.
+
 3. Initialize the database and start the development server:
 
    ```sh
